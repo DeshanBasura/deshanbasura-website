@@ -90,3 +90,22 @@ input,select,textarea{font:15px/1.4 "DM Sans",Arial,sans-serif;color:#2e1b13}
 .privacy-note{font:400 12px/1.55 "DM Sans",Arial,sans-serif;color:#523629}
 @media(max-width:600px){.identity small{font-size:8px}.intro-top{font-size:9px}.intro-bottom{background:none;border:0;box-shadow:none;padding:14px 10px 10px}.intro-bottom::before{inset:-16px -12px -14px;background:radial-gradient(ellipse at center,#f4e2caff 0%,#f4e2caf7 53%,#f4e2cace 75%,transparent 100%);filter:blur(8px)}h1{font-size:clamp(35px,9vw,45px);line-height:1.1}.intro-caption{font-size:13px;line-height:1.5;margin:18px auto 0}.form-heading h2{font-size:30px}.submit-button{font-size:14px}.privacy-note{font-size:11px}}
 @media(max-width:380px){.intro-bottom{margin-left:0;width:100%}}
+
+/* Finishing details: let the artwork and type carry the page. */
+.page-shell{background-image:linear-gradient(#260c13b8,#250b13c4),url("moonlit-background.webp")}
+.folio{border-width:1px;border-radius:18px;background:#4b211c;box-shadow:0 0 0 2px #ab793e,0 20px 50px #0b050889}
+.folio-inner{border-radius:12px}
+.folio-inner:before,.folio-inner:after{display:none}
+.intro-top:after,.intro-caption:before,.heading-flourish,.submit-button:before,.submit-button:after{display:none}
+.intro-top{letter-spacing:.12em}
+.intro-bottom{padding-top:16px}
+.intro-caption{margin-top:18px}
+.form-panel{background:radial-gradient(circle at 42% 4%,#fff1d977,transparent 70%),#f1dfc4}
+.form-heading{padding-bottom:22px;margin-bottom:20px}
+.form-heading h2{margin-top:6px}
+input,select,textarea{border-color:#bd9876;border-radius:5px;background:#fff3dfba;box-shadow:none}
+.submit-button{border:1px solid #a36c3c;border-radius:8px;background:#4b171b;box-shadow:0 2px 6px #52251b38;min-height:52px}
+.submit-button:hover{background:#5c2022;transform:none}
+.submit-button .button-arrow{font-family:"DM Sans",Arial,sans-serif;font-size:21px;font-weight:400}
+.privacy-note{margin-top:17px}
+@media(max-width:600px){.folio{border-radius:14px}.folio-inner{border-radius:9px}.intro-bottom{padding-top:14px}.intro-caption{margin-top:17px}.form-heading{margin-bottom:22px}}
