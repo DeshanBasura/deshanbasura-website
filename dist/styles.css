@@ -8,7 +8,7 @@ button,input,select,textarea{outline-offset:3px}
 .page-shell{min-height:100vh;padding:0 38px;background:radial-gradient(circle at 50% 5%,#4b3638 0,transparent 48%),repeating-linear-gradient(135deg,transparent 0 39px,#ffffff06 40px,transparent 41px),var(--night)}
 .masthead{max-width:1220px;height:100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;color:#eee1c5}
 .identity{display:flex;align-items:center;gap:13px;font-size:15px;font-weight:600;letter-spacing:.2em;line-height:1.1}
-.identity small{display:block;margin-top:6px;color:#c39a65;font-size:10px;letter-spacing:.33em;font-weight:500}
+.identity small{display:block;margin-top:6px;color:#c39a65;font-size:10px;letter-spacing:.2em;font-weight:500}
 .identity-seal{width:39px;height:39px;border:1px solid #ba965e;border-radius:50%;display:grid;place-items:center;color:#d0ac73;font:29px/1 "Cormorant Garamond",serif;letter-spacing:0}
 .masthead-side{color:#aa977b;font-size:10px;letter-spacing:.24em;font-weight:600}
 .folio{max-width:1220px;margin:0 auto;background:var(--paper);padding:13px;box-shadow:0 30px 75px #0c0a0b70,0 0 0 1px #ad8d6840;position:relative}
@@ -37,6 +37,7 @@ h1 em{font-weight:400;color:#885e44}
 .form-heading{display:flex;align-items:center;gap:14px;border-bottom:1px solid #bca98a;padding-bottom:22px;margin-bottom:24px}
 .form-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;color:#9d6e3f;font:30px/1 "Cormorant Garamond",serif;flex:none}
 .form-heading p{margin:0 0 1px;color:#987044;font-size:10px;font-weight:600;letter-spacing:.22em}
+.form-title{display:block;margin-top:4px;color:#7c6c59;font-size:9px;letter-spacing:.13em}
 .form-heading h2{font-size:31px;line-height:1;margin:0}
 form label{display:block;margin-bottom:17px;color:#574b3e;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -54,5 +55,5 @@ footer{max-width:1220px;margin:0 auto;min-height:72px;display:flex;align-items:c
 footer a{color:#e4c79c;letter-spacing:.05em;text-decoration:underline;text-underline-offset:4px}
 footer a:hover{color:#fff3dc}
 @media(max-width:900px){.page-shell{padding:0 20px}.folio-inner{grid-template-columns:1fr}.intro{min-height:430px;padding:30px 32px 42px;border-right:0;border-bottom:1px solid #bca785}.celestial{width:300px;top:44%;left:70%;opacity:.55}.intro-bottom{max-width:430px}.form-panel{padding:36px 34px 40px}.masthead{height:80px}}
-@media(max-width:600px){.page-shell{padding:0 10px}.masthead{height:75px;padding:0 9px}.identity{font-size:13px;letter-spacing:.12em}.identity small{font-size:9px}.identity-seal{width:34px;height:34px}.masthead-side{display:none}.folio{padding:8px}.folio:before,.folio:after{left:13px;right:13px}.intro{min-height:345px;padding:25px 22px 35px}.intro-top{font-size:9px;letter-spacing:.11em}.ornament-line{width:18px}.celestial{width:255px;left:70%;top:44%;opacity:.43}.chapter{font-size:10px}h1{font-size:55px}.intro-caption{font-size:14px;max-width:245px}.form-panel{padding:28px 20px 31px}.form-heading{margin-bottom:21px}.form-heading h2{font-size:27px}.field-row{grid-template-columns:1fr;gap:0}form label{margin-bottom:15px}footer{padding:18px 10px 24px;min-height:0;display:grid;grid-template-columns:1fr auto;line-height:1.8}footer a{grid-column:1/-1;grid-row:2}footer>span:last-child{text-align:right}}
+@media(max-width:600px){.page-shell{padding:0 10px}.masthead{height:75px;padding:0 9px}.identity{font-size:13px;letter-spacing:.12em}.identity small{font-size:8px;letter-spacing:.1em}.identity-seal{width:34px;height:34px}.masthead-side{display:none}.folio{padding:8px}.folio:before,.folio:after{left:13px;right:13px}.intro{min-height:345px;padding:25px 22px 35px}.intro-top{font-size:9px;letter-spacing:.11em}.ornament-line{width:18px}.celestial{width:255px;left:70%;top:44%;opacity:.43}.chapter{font-size:10px}h1{font-size:55px}.intro-caption{font-size:14px;max-width:245px}.form-panel{padding:28px 20px 31px}.form-heading{margin-bottom:21px}.form-heading h2{font-size:27px}.field-row{grid-template-columns:1fr;gap:0}form label{margin-bottom:15px}footer{padding:18px 10px 24px;min-height:0;display:grid;grid-template-columns:1fr auto;line-height:1.8}footer a{grid-column:1/-1;grid-row:2}footer>span:last-child{text-align:right}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.submit-button{transition:none}}
