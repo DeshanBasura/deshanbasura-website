@@ -4,6 +4,6 @@ A static, serverless consultation website. Open `dist/index.html` locally to rev
 
 ## Publishing
 
-The GitHub Actions workflow publishes the contents of `dist/` to GitHub Pages on a push to `main`. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
+GitHub Pages publishes the `docs/` directory from the `main` branch. Keep `docs/` and `dist/` in sync when editing the website. In the repository's **Settings → Pages**, select **Deploy from a branch**, then `main` and `/docs`.
 
 The `.openai/hosting.json` file belongs to the separately registered ChatGPT Site. GitHub Pages uses the `dist/` directory through the workflow.
