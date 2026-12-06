@@ -11,6 +11,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=962871e">
+  <style>
+    .intro{background:radial-gradient(ellipse at 50% 44%,#f5ead570,transparent 73%);gap:24px}
+    .rasi-art{width:min(100%,365px);margin:4px auto;flex:none;align-self:center;color:#88623f}
+    .rasi-art svg{display:block;width:100%;height:auto;overflow:visible}
+    .chart-number,.chart-sign,.chart-title{text-anchor:middle;fill:#785436}
+    .chart-number{font:9px "DM Sans",sans-serif;letter-spacing:.13em;fill:#98744f}
+    .chart-sign{font:500 17px "Cormorant Garamond",Georgia,serif}
+    .chart-title{font:600 10px "DM Sans",sans-serif;letter-spacing:.19em}
+    .field-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .field-row label,input,select,textarea{min-width:0}
+    input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #f9f4e9 inset;-webkit-text-fill-color:#342b25}
+    @media(max-width:900px){.intro{min-height:0;gap:24px}.rasi-art{width:min(100%,290px);margin:0 auto}.intro-bottom{max-width:none}.intro-caption{max-width:none}}
+    @media(max-width:600px){.intro{gap:18px;padding:24px 20px 38px}.rasi-art{width:min(100%,234px)}h1{font-size:clamp(42px,10vw,55px)}.field-row{grid-template-columns:1fr}.intro-caption{max-width:none}}
+  </style>
 </head>
 <body>
   <div class="page-shell">
@@ -23,11 +37,38 @@
       <div class="folio-inner">
         <section class="intro" aria-labelledby="page-title">
           <div class="intro-top"><span class="ornament-line"></span><span>PERSONAL CONSULTATIONS</span><span class="ornament-line"></span></div>
-          <div class="celestial" aria-hidden="true">
-            <span class="ring ring-one"></span><span class="ring ring-two"></span><span class="ring ring-three"></span>
-            <span class="ray ray-one"></span><span class="ray ray-two"></span><span class="ray ray-three"></span><span class="ray ray-four"></span>
-            <span class="celestial-core">☼</span>
-            <span class="orbit-star star-one">✦</span><span class="orbit-star star-two">✧</span><span class="orbit-star star-three">✦</span>
+          <div class="rasi-art" aria-hidden="true">
+            <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+              <defs><pattern id="chart-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#986a3e" opacity=".14"/></pattern></defs>
+              <rect x="12" y="12" width="376" height="376" rx="1" fill="none" stroke="#b18b58" stroke-width=".65"/>
+              <rect x="19" y="19" width="362" height="362" fill="none" stroke="#b18b58" stroke-width=".5" stroke-dasharray="1 3"/>
+              <rect x="32" y="32" width="336" height="336" fill="#f5ead3" fill-opacity=".48" stroke="#966b40" stroke-width="1.2"/>
+              <rect x="116" y="116" width="168" height="168" fill="url(#chart-dots)"/>
+              <g fill="none" stroke="#a57b4b" stroke-width=".85">
+                <path d="M116 32V368 M284 32V368 M32 116H368 M32 284H368 M200 32V116 M200 284V368 M32 200H116 M284 200H368"/>
+                <path d="M12 27V12H27 M373 12H388V27 M388 373V388H373 M27 388H12V373" stroke-width="2"/>
+                <path d="M200 5l5 7-5 7-5-7z M200 381l5 7-5 7-5-7z M5 200l7-5 7 5-7 5z M381 200l7-5 7 5-7 5z" fill="#ac8250"/>
+              </g>
+              <g transform="translate(32 32)"><text x="42" y="28" class="chart-number">12</text><text x="42" y="51" class="chart-sign">Mīna</text></g>
+              <g transform="translate(116 32)"><text x="42" y="28" class="chart-number">01</text><text x="42" y="51" class="chart-sign">Meṣa</text></g>
+              <g transform="translate(200 32)"><text x="42" y="28" class="chart-number">02</text><text x="42" y="51" class="chart-sign">Vṛṣabha</text></g>
+              <g transform="translate(284 32)"><text x="42" y="28" class="chart-number">03</text><text x="42" y="51" class="chart-sign">Mithuna</text></g>
+              <g transform="translate(284 116)"><text x="42" y="28" class="chart-number">04</text><text x="42" y="51" class="chart-sign">Karkaṭa</text></g>
+              <g transform="translate(284 200)"><text x="42" y="28" class="chart-number">05</text><text x="42" y="51" class="chart-sign">Siṃha</text></g>
+              <g transform="translate(284 284)"><text x="42" y="28" class="chart-number">06</text><text x="42" y="51" class="chart-sign">Kanyā</text></g>
+              <g transform="translate(200 284)"><text x="42" y="28" class="chart-number">07</text><text x="42" y="51" class="chart-sign">Tulā</text></g>
+              <g transform="translate(116 284)"><text x="42" y="28" class="chart-number">08</text><text x="42" y="51" class="chart-sign">Vṛścika</text></g>
+              <g transform="translate(32 284)"><text x="42" y="28" class="chart-number">09</text><text x="42" y="51" class="chart-sign">Dhanuṣ</text></g>
+              <g transform="translate(32 200)"><text x="42" y="28" class="chart-number">10</text><text x="42" y="51" class="chart-sign">Makara</text></g>
+              <g transform="translate(32 116)"><text x="42" y="28" class="chart-number">11</text><text x="42" y="51" class="chart-sign">Kumbha</text></g>
+              <g transform="translate(200 182)" fill="none" stroke="#98673e" stroke-width="1.1" stroke-linejoin="round">
+                <circle r="40" stroke="#bd9b6a" stroke-dasharray="1 3"/>
+                <path d="M0-30C-14-16-14 1 0 19C14 1 14-16 0-30Z M0 19C-24 15-33-4-30-20C-12-17-3-3 0 19Z M0 19C24 15 33-4 30-20C12-17 3-3 0 19Z M0 19C-19 25-35 14-39 1C-22-3-7 4 0 19Z M0 19C19 25 35 14 39 1C22-3 7 4 0 19Z"/>
+                <path d="M-19 29Q0 35 19 29"/>
+              </g>
+              <text x="200" y="245" class="chart-title">RĀŚI CAKRA</text>
+              <path d="M180 255H220" stroke="#b18b58" stroke-width=".7"/>
+            </svg>
           </div>
           <div class="intro-bottom">
             <p class="chapter">A PRIVATE READING</p>
