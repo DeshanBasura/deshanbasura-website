@@ -1,21 +1,5 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const menu = document.querySelector('.menu-toggle');
-const nav = document.querySelector('nav');
-menu.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  nav.classList.toggle('open', open);
-});
-nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menu.setAttribute('aria-expanded', 'false');
-  menu.setAttribute('aria-label', 'Open menu');
-}));
-document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
-  document.getElementById('service').value = link.dataset.service;
-}));
 document.getElementById('booking-form').addEventListener('submit', event => {
   event.preventDefault();
   const form = event.currentTarget;
