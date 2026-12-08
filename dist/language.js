@@ -13,18 +13,9 @@ const copy = {
 
 const serviceKeys = {'General consultation':'general','Childbirth & progeny':'childbirth','Porondam & compatibility':'porondam','Baby naming':'naming'};
 
-function detectLanguage() {
-  const sriLankanBrowser = (navigator.languages || [navigator.language || 'en']).some(language => /^si(?:-|$)|-LK$/i.test(language));
-  let sriLankanTimeZone = false;
-  try { sriLankanTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Colombo'; } catch (_) {}
-  return sriLankanBrowser || sriLankanTimeZone ? 'si' : 'en';
-}
+let currentLanguage = 'en';
 
-let savedLanguage = null;
-try { savedLanguage = localStorage.getItem('deshan-language'); } catch (_) {}
-let currentLanguage = ['en','si'].includes(savedLanguage) ? savedLanguage : detectLanguage();
-
-function setLanguage(language, remember = false) {
+function setLanguage(language) {
   currentLanguage = language;
   const text = copy[language];
   document.documentElement.lang = language;
@@ -35,8 +26,7 @@ function setLanguage(language, remember = false) {
   document.querySelectorAll('[data-i18n-aria-label]').forEach(el => { el.setAttribute('aria-label', text[el.dataset.i18nAriaLabel]); });
   document.querySelectorAll('[data-i18n-content]').forEach(el => { el.content = text[el.dataset.i18nContent]; });
   document.querySelectorAll('.language-switch button').forEach(button => { button.setAttribute('aria-pressed', String(button.dataset.lang === language)); });
-  if (remember) { try { localStorage.setItem('deshan-language', language); } catch (_) {} }
 }
 
-document.querySelectorAll('.language-switch button').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang, true)));
+document.querySelectorAll('.language-switch button').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
 setLanguage(currentLanguage);
