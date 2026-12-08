@@ -6,6 +6,11 @@ document.getElementById('booking-form').addEventListener('submit', event => {
   if (!form.reportValidity()) return;
   const data = new FormData(form);
   const val = key => String(data.get(key) || '').trim();
-  const message = `Hello Deshan, I would like to request a consultation.\n\nName: ${val('name')}\nService: ${val('service')}\nDate of birth: ${val('birthDate')}\nTime of birth: ${val('birthTime')}\nPlace of birth: ${val('birthPlace')}\nQuestions: ${val('questions')}\nPreferred format: ${val('format')}\nPreferred date/time: ${val('preferred') || 'Flexible'}\n\nPlease let me know the next available time and payment details.`;
+  const text = copy[currentLanguage];
+  const service = text[serviceKeys[val('service')]] || val('service');
+  const format = val('format') === 'In person' ? text.inPerson : text.zoom;
+  const message = currentLanguage === 'si'
+    ? `ආයුබෝවන් දේශාන්, මට ජ්‍යෝතිෂ උපදේශනයක් ඉල්ලීමට අවශ්‍යයි.\n\nනම: ${val('name')}\nඋපදේශනය: ${service}\nඋපන් දිනය: ${val('birthDate')}\nඋපන් වේලාව: ${val('birthTime')}\nඋපන් ස්ථානය: ${val('birthPlace')}\nප්‍රශ්න: ${val('questions')}\nකැමති ආකාරය: ${format}\nකැමති දිනය/වේලාව: ${val('preferred') || text.flexible}\n\nලබාගත හැකි ඊළඟ වේලාව සහ ගෙවීම් විස්තර දන්වන්න.`
+    : `Hello Deshan, I would like to request a consultation.\n\nName: ${val('name')}\nService: ${service}\nDate of birth: ${val('birthDate')}\nTime of birth: ${val('birthTime')}\nPlace of birth: ${val('birthPlace')}\nQuestions: ${val('questions')}\nPreferred format: ${format}\nPreferred date/time: ${val('preferred') || text.flexible}\n\nPlease let me know the next available time and payment details.`;
   window.open(`https://wa.me/94771871020?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 });
