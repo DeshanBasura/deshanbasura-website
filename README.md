@@ -1,4 +1,4 @@
-# Deshan Basura — Jyotiṣa consultations
+# Deshan Bhasura — Jyotiṣa consultations
 
 A static, serverless consultation website. Open `dist/index.html` locally to review it. The booking form prepares a WhatsApp message for the visitor to send; it does not store submitted details on a server.
 
