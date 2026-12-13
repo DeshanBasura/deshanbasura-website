@@ -1,0 +1,38 @@
+# Local dependencies and package-manager caches
+node_modules/
+.npm/
+.pnpm-store/
+
+# Local environment files (keep shareable examples)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+/tmp/
+/.tmp/
+
+# Test output
+/coverage/
+/.nyc_output/
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Personal editor settings
+/.vscode/
+/.idea/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# docs/ is the published site; keep it and package lockfiles tracked.

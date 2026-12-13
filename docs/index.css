@@ -1,0 +1,12 @@
+.intro{background:radial-gradient(ellipse at 50% 44%,#f5ead570,transparent 73%);gap:24px}
+.rasi-art{width:min(100%,335px);margin:4px auto;flex:none;align-self:center;color:#88623f}
+.rasi-art svg{display:block;width:100%;height:auto;overflow:visible}
+.chart-number,.chart-sign,.chart-title{text-anchor:middle;fill:#785436}
+.chart-number{font:9px "DM Sans",sans-serif;letter-spacing:.13em;fill:#98744f}
+.chart-sign{font:500 17px "Cormorant Garamond",Georgia,serif}
+.chart-title{font:600 10px "DM Sans",sans-serif;letter-spacing:.19em}
+.field-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field-row label,input,select,textarea{min-width:0}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #f9f4e9 inset;-webkit-text-fill-color:#342b25}
+@media(max-width:900px){.intro{min-height:0;gap:24px}.rasi-art{width:min(100%,260px);margin:0 auto}.intro-bottom{max-width:none}.intro-caption{max-width:none}}
+@media(max-width:600px){.intro{gap:18px;padding:24px 20px 38px}.rasi-art{width:min(100%,205px)}h1{font-size:clamp(42px,10vw,55px)}.field-row{grid-template-columns:1fr}.intro-caption{max-width:none}}

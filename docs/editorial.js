@@ -1,11 +1,8 @@
-document.getElementById('year').textContent = new Date().getFullYear();
+import { content, fresh } from './content.js';
+import { currentLanguage } from './language.js';
 const pageKind = document.body.dataset.page;
-const fresh = async path => {
-  const response = await fetch(`${path}?updated=${Date.now()}`, {cache: 'no-store'});
-  if (!response.ok) throw new Error(`Unable to load ${path}`);
-  return response;
-};
 let entries = [];
+let renderVersion = 0;
 
 function inlineMarkdown(parent, source) {
   const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`/g;
@@ -64,8 +61,9 @@ function showMarkdown(container, markdown, skipTitle = false) {
 }
 
 async function renderPage() {
+  const version = ++renderVersion;
   const lang = currentLanguage;
-  const strings = copy[lang];
+  const strings = content.copy[lang];
   if (pageKind === 'articles') {
     document.title = `${strings.articlesHeading} · Deshan Bhasura`;
     const list = document.getElementById('article-list');
@@ -89,8 +87,8 @@ async function renderPage() {
     document.title = `${strings.aboutHeading} · Deshan Bhasura`;
     try {
       const markdown = await (await fresh(`content/about.${lang}.md`)).text();
-      if (lang === currentLanguage) showMarkdown(container, markdown);
-    } catch { if (lang === currentLanguage) container.textContent = strings.articleMissing; }
+      if (version === renderVersion) showMarkdown(container, markdown);
+    } catch { if (version === renderVersion) container.textContent = strings.articleMissing; }
     return;
   }
   const slug = new URLSearchParams(location.search).get('slug');
@@ -103,22 +101,18 @@ async function renderPage() {
   document.querySelector('meta[name="description"]').content = info.summary;
   try {
     const markdown = await (await fresh(`content/articles/${slug}.${lang}.md`)).text();
-    if (lang === currentLanguage) showMarkdown(container, markdown, true);
-  } catch { if (lang === currentLanguage) container.textContent = strings.articleMissing; }
+    if (version === renderVersion) showMarkdown(container, markdown, true);
+  } catch { if (version === renderVersion) container.textContent = strings.articleMissing; }
 }
 
 document.addEventListener('languagechange', () => { renderPage().catch(console.error); });
-(async () => {
-  const paths = ['content/site.en.json', 'content/site.si.json'];
-  const results = await Promise.allSettled(paths.map(async path => (await fresh(path)).json()));
-  for (const [index, lang] of ['en', 'si'].entries()) {
-    if (results[index].status === 'fulfilled') Object.assign(copy[lang], results[index].value);
-  }
+export async function refreshContent() {
   if (pageKind !== 'about') {
-    try {
-      const data = await (await fresh('content/articles/index.json')).json();
-      entries = Array.isArray(data) ? data.filter(item => /^[a-z0-9-]+$/.test(item.slug) && item.en?.title) : [];
-    } catch { entries = []; }
+    const data = await (await fresh('content/articles/index.json')).json();
+    if (!Array.isArray(data) || data.some(item => !item || !/^[a-z0-9-]+$/.test(item.slug) ||
+      typeof item.date !== 'string' || ['en', 'si'].some(lang => typeof item[lang]?.title !== 'string' || typeof item[lang]?.summary !== 'string'))) {
+      throw new Error('Check the article entries in content/articles/index.json.');
+    }
+    entries = data;
   }
-  setLanguage(currentLanguage);
-})().catch(console.error);
+}

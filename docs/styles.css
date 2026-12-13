@@ -1,5 +1,9 @@
 :root{--night:#2a2024;--night-soft:#3a292c;--paper:#e9dec7;--paper-light:#f3ead8;--ink:#382c29;--muted:#786c5e;--gold:#b68b55;--line:#c8b99e}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+.content-status{margin:16px auto;padding:16px;max-width:1228px;background:#f3ead8;color:#382c29;border:1px solid #b68b55;font:14px/1.6 Arial,sans-serif}
+.content-status button{margin:4px;padding:6px 12px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
 html{scroll-behavior:smooth}
 body{margin:0;min-width:320px;background:var(--night);color:var(--ink);font:16px/1.55 "DM Sans",sans-serif}
 a{color:inherit;text-decoration:none}

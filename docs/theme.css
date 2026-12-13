@@ -291,7 +291,7 @@ body:not(.is-sinhala) .intro-bottom h1 em{display:block}
 @media(max-width:360px){.identity-seal{display:grid;width:38px;height:38px}.identity-copy{padding-left:7px}}
 
 /* A small PNG seal marks the chosen session without covering its duration. */
-.package-card input:checked + .package-body:after{content:"";position:absolute;z-index:2;top:-12px;right:-12px;width:32px;height:32px;background:url("selected-check.png?v=20261213f") center/contain no-repeat;filter:drop-shadow(0 2px 3px #24120c75);pointer-events:none}
+.package-card input:checked + .package-body:after{content:"";position:absolute;z-index:2;top:-12px;right:-12px;width:32px;height:32px;background:url("selected-check.png") center/contain no-repeat;filter:drop-shadow(0 2px 3px #24120c75);pointer-events:none}
 @media(max-width:600px){.package-card input:checked + .package-body:after{top:-9px;right:-9px;width:29px;height:29px}}
 
 /* Editorial introduction, with the chart as the first visual. */
