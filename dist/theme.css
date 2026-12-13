@@ -192,3 +192,59 @@ input,select,textarea{border-color:#bd9876;border-radius:5px;background:#fff3dfb
 @media(max-width:850px){.package-grid{grid-template-columns:1fr}.package-body{min-height:0}.packages{padding:27px 26px}}
 @media(max-width:600px){.packages{padding:23px 15px 25px;border-radius:9px 9px 0 0}.packages-heading{margin-bottom:20px}.packages-heading h2{font-size:29px}.package-grid{gap:12px}.package-body{padding:17px 18px}.package-features{font-size:13px}.packages + .folio-inner{border-radius:0 0 9px 9px}.is-sinhala .packages-heading h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.package-body{transition:none}}
+
+/* Reading journey: artwork, session, then details. */
+.hero-panel{border:1px solid #aa7139;border-bottom:0;border-radius:12px 12px 0 0;overflow:hidden}
+.hero-panel .intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto 1fr;align-items:center;min-height:590px;padding:34px 6% 50px;gap:10px 20px;border:0;background:linear-gradient(90deg,#f2ddbc08 0%,#f6e1c02e 65%,#f1d5ae7a 100%),url("lotus-parchment.webp") center 50%/cover no-repeat}
+.hero-panel .intro:after{display:none}
+.hero-panel .intro-top{grid-column:1/-1;grid-row:1;justify-self:center}
+.hero-panel .rasi-art{grid-column:1;grid-row:2;width:min(100%,385px);margin:5px auto;filter:drop-shadow(0 5px 6px #5b361c4a)}
+.hero-panel .intro-bottom{grid-column:2;grid-row:2;margin:0;width:100%;max-width:430px;align-self:center;padding:26px 8px 25px 15px}
+.hero-panel .intro-bottom::before{inset:-18px -28px -18px -20px;background:radial-gradient(ellipse at 46% 50%,#f4e2cadf 0,#f4e2cabd 52%,transparent 85%)}
+.hero-panel h1{font-size:clamp(47px,4.2vw,66px)}
+.hero-panel .intro-caption{max-width:330px}
+.hero-cta{display:inline-flex;margin-top:24px;padding:12px 18px;border:1px solid #8c4b2e;border-radius:5px;background:#4b171b;color:#f6dfbb;font:600 13px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.015em;box-shadow:0 2px 6px #52251b38}
+.hero-cta:hover{background:#5d2324}
+.hero-cta:focus-visible{outline:3px solid #9b5e2b;outline-offset:3px}
+.packages{border-top:1px solid #b78d5b;border-bottom:1px solid #b78d5b;border-radius:0;padding-top:37px}
+.form-panel{border:1px solid #aa7139;border-top:0;border-radius:0 0 12px 12px;padding:34px 5% 44px}
+.details-kicker{margin:0 auto 10px;text-align:center;color:#87542e;font:700 10px/1.5 "DM Sans",Arial,sans-serif;letter-spacing:.18em}
+.form-panel .form-heading{max-width:700px;margin:0 auto 29px}
+.form-panel form{max-width:1090px;margin:0 auto}
+.intake-grid{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(310px,.83fr);align-items:start;gap:34px}
+.intake-fields,.intake-finishing{min-width:0}
+.intake-fields .field-row{gap:18px}
+.intake-fields form label{margin-bottom:16px}
+.payment-card{padding:23px 23px 19px;border:1px solid #b9874e;border-radius:7px;background:linear-gradient(145deg,#4e2020,#351319);color:#f6e4ca;box-shadow:0 7px 18px #4d1f1b2a}
+.payment-kicker{margin:0 0 4px;color:#ddb471;font:700 10px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.18em}
+.payment-card h3{margin:0 0 17px;font:400 27px/1.2 Georgia,serif;color:#fff0d7}
+.payment-card dl{margin:0}
+.payment-card dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid #d5a16545}
+.payment-card dt{color:#dfc6a5;font:500 12px/1.4 "DM Sans",Arial,sans-serif}
+.payment-card dd{margin:0;color:#fff1db;font:600 13px/1.4 "DM Sans",Arial,sans-serif;overflow-wrap:anywhere}
+.payment-card .account-number{font-size:17px;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+.payment-timing{margin:15px 0 0;padding-top:14px;border-top:1px solid #d5a16545;color:#ecd1ac;font:12px/1.55 "DM Sans",Arial,sans-serif}
+.attachments-card{margin:17px 0 19px;padding:18px 20px 16px;border:1px solid #c59f72;border-radius:6px;background:#fff0d9b5;color:#46291b}
+.attachments-card h3{margin:0 0 9px;font:600 16px/1.35 "DM Sans",Arial,sans-serif}
+.attachments-card ol{margin:0 0 11px;padding-left:21px;font:13px/1.5 "DM Sans",Arial,sans-serif}
+.attachments-card li{padding:0 0 6px 3px}
+.attachments-card li::marker{color:#a45d2a;font-weight:700}
+.attachments-card p{margin:0;color:#6d4b33;font:12px/1.5 "DM Sans",Arial,sans-serif}
+.intake-finishing .privacy-note{margin:14px 2px 0}
+.is-sinhala .hero-cta,.is-sinhala .details-kicker,.is-sinhala .payment-kicker,.is-sinhala .payment-card h3,.is-sinhala .payment-card dt,.is-sinhala .payment-card dd,.is-sinhala .payment-timing,.is-sinhala .attachments-card h3,.is-sinhala .attachments-card ol,.is-sinhala .attachments-card p{font-family:"Noto Sans Sinhala",Arial,sans-serif;letter-spacing:0}
+.is-sinhala .hero-panel .intro-bottom{margin:0;width:100%}
+.is-sinhala .hero-panel h1{font-size:clamp(33px,3.2vw,45px);line-height:1.35}
+.is-sinhala .payment-card dt,.is-sinhala .payment-card dd,.is-sinhala .payment-timing,.is-sinhala .attachments-card ol,.is-sinhala .attachments-card p{line-height:1.65}
+.is-sinhala .payment-card .account-number{font-family:"DM Sans",Arial,sans-serif}
+@media(max-width:900px){.hero-panel .intro{min-height:500px;grid-template-columns:1fr 1fr;padding:28px 5% 35px}.hero-panel .rasi-art{width:min(100%,300px)}.hero-panel .intro-bottom{padding-left:8px}.intake-grid{grid-template-columns:1fr;gap:21px}.form-panel form{max-width:640px}}
+@media(max-width:600px){
+  .hero-panel{border-radius:9px 9px 0 0}.hero-panel .intro{display:flex;flex-direction:column;justify-content:space-between;min-height:560px;padding:24px 18px 32px;gap:13px;background-position:34% bottom}
+  .hero-panel .intro-top{align-self:center}.hero-panel .rasi-art{width:min(100%,245px);margin:4px auto}
+  .hero-panel .intro-bottom,.is-sinhala .hero-panel .intro-bottom{width:100%;max-width:none;margin:0;padding:16px 9px 8px;text-align:center}
+  .hero-panel .intro-bottom::before{inset:-12px -15px -11px;background:radial-gradient(ellipse at center,#f4e2caf8 0,#f4e2cadb 64%,transparent 95%)}
+  .hero-panel h1{font-size:clamp(38px,10vw,49px)}.is-sinhala .hero-panel h1{font-size:clamp(28px,7.7vw,35px)}
+  .hero-panel .intro-caption{margin:13px auto 0}.hero-cta{margin-top:17px}
+  .packages{padding-top:28px}.form-panel{padding:26px 17px 30px;border-radius:0 0 9px 9px}.intake-grid{gap:15px}
+  .payment-card{padding:19px 17px}.payment-card dl div{grid-template-columns:1fr;gap:3px;padding:8px 0}
+  .attachments-card{padding:16px 16px 14px}.form-panel .form-heading{margin-bottom:24px}
+}
