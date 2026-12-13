@@ -2,9 +2,9 @@
   "30": {
     "price": 2800,
     "en": {
-      "intro": "Short consultations",
+      "intro": "Short consultation",
       "features": [
-        "Quick questions about events",
+        "One specific concern",
         "Chart matching",
         "Nāmakaraṇa: letters for baby names",
         "Thathkāla: Praśna chart analysis"
@@ -13,33 +13,33 @@
     "si": {
       "intro": "කෙටි ජ්‍යෝතිෂ උපදේශනය",
       "features": [
-        "සිදුවීම් ගැන කෙටි ප්‍රශ්න",
+        "නිශ්චිත ගැටලුවක් හෝ ප්‍රශ්නයක්",
         "කේන්දර ගැළපීම",
-        "නාමකරණය: බිළිඳාට නම් තැබීමට අකුරු",
-        "තත්කාල: ප්‍රශ්න කේන්ද්‍රය අධ්‍යනය"
+        "නාමකරණය: බිළිඳාගේ නමට සුදුසු අක්ෂර",
+        "තත්කාල: ප්‍රශ්න කේන්දර අධ්‍යනය"
       ]
     }
   },
   "60": {
     "price": 3500,
     "en": {
-      "intro": "General consultations",
+      "intro": "General consultation",
       "features": [
-        "Suitable for new and existing clients",
+        "Several important questions",
         "Marriage, relationships and family matters",
         "Current and upcoming planetary periods (Daśās)",
         "Discussion of specific life areas",
-        "Monthly transit analysis"
+        "Transit analysis"
       ]
     },
     "si": {
       "intro": "සාමාන්‍ය ජ්‍යෝතිෂ උපදේශනය",
       "features": [
-        "පළමු වරට සහ නැවත පැමිණෙන අයට සුදුසුයි",
+        "වැදගත් ප්‍රශ්න කිහිපයක්",
         "විවාහය, සබඳතා සහ පවුල් කාරණා",
-        "දැනට ක්‍රියාත්මක සහ ඉදිරියට එන ග්‍රහ දශා",
+        "දැනට ක්‍රියාත්මක සහ ඉදිරියට එන දශාවන්",
         "ජීවිතයේ ඔබට වැදගත් අංශ ගැන සාකච්ඡාව",
-        "මාසික ගෝචර විශ්ලේෂණය"
+        "ගෝචර විශ්ලේෂණය"
       ]
     }
   },
@@ -47,27 +47,28 @@
     "price": 5800,
     "referralPrice": 4500,
     "en": {
-      "intro": "An in-depth reading",
+      "intro": "Comprehensive Consultation",
       "features": [
-        "Best for new clients",
+        "A detailed exploration of your horoscope",
         "Birth time rectification",
-        "In-depth birth chart analysis",
         "In-depth karmic analysis and resolutions",
         "Spiritual inclinations and Devatās",
+        "Wealth potential, sources of income and remedies",
         "Important turning points and future opportunities",
+
         "Major life events and long-term prospects"
       ]
     },
     "si": {
       "intro": "සවිස්තරාත්මක ජ්‍යෝතිෂ උපදේශනය",
       "features": [
-        "අලුත් සේවාදායකයන්ට සුදුසුයි",
-        "උපන් වේලාව නිවැරදි කිරීම",
         "සවිස්තරාත්මක කේන්දර විශ්ලේෂණය",
+        "උපන් වේලාව නිවැරදි කිරීම",
         "කර්ම විශ්ලේෂණය සහ විසඳුම්",
+        "ආර්ථික දියුණුව, ආදායම් මාර්ග සහ පිළියම්",
         "ආධ්‍යාත්මික නැඹුරුව සහ දේවතා",
         "වැදගත් හැරවුම් ලක්ෂ්‍ය සහ ඉදිරි අවස්ථා",
-        "ප්‍රධාන ජීවිත සිදුවීම් සහ දිගුකාලීන අපේක්ෂා"
+        "ප්‍රධාන ජීවිත සිදුවීම් සහ දිගුකාලීන ප්‍රවණතා"
       ]
     }
   }
