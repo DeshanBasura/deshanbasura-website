@@ -342,3 +342,7 @@ body:not(.is-sinhala) .intro-bottom h1 em{display:block}
   .is-sinhala .hero-panel .intro-caption{font-size:13px;line-height:1.7}
 }
 @media(max-width:360px){.identity-seal{width:40px;height:40px}.hero-actions{flex-direction:column}.hero-proof{font-size:10px}}
+@media(max-width:600px){
+  .hero-panel .intro-top{z-index:2;gap:7px;padding:6px 10px;border:1px solid #aa794b78;border-radius:3px;background:#f3dfc3e8;box-shadow:0 2px 10px #4f2c1c32;white-space:nowrap}
+  .hero-panel .ornament-line{width:18px}
+}
