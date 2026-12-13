@@ -22,6 +22,7 @@ async function verifyReferral() {
   referralBanner.hidden = false;
   ninetyCard.classList.add('has-referral');
   ninetyCard.querySelector('.referral-price').hidden = false;
+  if (!chosenSession()) ninetyCard.querySelector('input[name="package"]').checked = true;
   updateSelectedSession();
 }
 
@@ -73,8 +74,6 @@ function updateSelectedSession() {
     radio.closest('.package-card').querySelector('.package-select').textContent = radio.checked
       ? copy[currentLanguage].selectedPackage : copy[currentLanguage].chooseSession;
   });
-  ninetyCard.querySelector('.referral-teaser').textContent = referralCode
-    ? copy[currentLanguage].referralApplied : copy[currentLanguage].referralTeaser;
   if (!review.hidden) renderReview();
 }
 

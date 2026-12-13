@@ -259,10 +259,8 @@ input,select,textarea{border-color:#bd9876;border-radius:5px;background:#fff3dfb
 .package-card input:checked + .package-body{position:relative;transform:translateY(-4px);border:2px solid #7a311f;background:linear-gradient(145deg,#fff9e8,#f4dfbb);box-shadow:inset 0 0 0 3px #d4a063,0 0 0 2px #f2d49e,0 12px 25px #4b231e35}
 .package-card input:checked + .package-body:before{content:"✧";position:absolute;right:17px;bottom:12px;color:#a26637;font:23px/1 Georgia,serif;opacity:.8}
 .package-card input:checked + .package-body .package-select{padding-right:23px;color:#68271a}
-.referral-teaser{display:block;margin-top:4px;color:#794e31;font:600 12px/1.5 "DM Sans",Arial,sans-serif}
 .package-card.has-referral .standard-price{text-decoration:line-through;text-decoration-thickness:1px;color:#836e5b;font-size:13px;margin-right:8px}
 .package-card.has-referral .referral-price{color:#71341c}
-.package-card.has-referral .referral-teaser{color:#71341c}
 .booking-next{padding:18px 18px 17px;border:1px solid #c59f72;border-radius:6px;background:#fff0d9b5;color:#573724;display:flex;gap:12px;align-items:start}
 .booking-next>span{font:24px/1 Georgia,serif;color:#a46636}.booking-next p{margin:1px 0 0;font:13px/1.55 "DM Sans",Arial,sans-serif}
 .intake-finishing .submit-button{margin-top:17px;width:100%}
@@ -279,13 +277,17 @@ input,select,textarea{border-color:#bd9876;border-radius:5px;background:#fff3dfb
 .payment-card h4{margin:0 0 17px;font:400 27px/1.2 Georgia,serif;color:#fff0d7}
 .attachments-card h4{margin:0 0 9px;font:600 16px/1.35 "DM Sans",Arial,sans-serif}
 .review-finishing .submit-button{width:100%}
-.is-sinhala .referral-banner,.is-sinhala .referral-banner strong,.is-sinhala .referral-teaser,.is-sinhala .booking-next p,.is-sinhala .review-heading h3,.is-sinhala .review-heading>p:last-child,.is-sinhala .review-summary h4,.is-sinhala .review-summary dt,.is-sinhala .review-summary dd,.is-sinhala .edit-request,.is-sinhala .payment-card h4,.is-sinhala .attachments-card h4{font-family:"Noto Sans Sinhala",Arial,sans-serif;letter-spacing:0}
+.is-sinhala .referral-banner,.is-sinhala .referral-banner strong,.is-sinhala .booking-next p,.is-sinhala .review-heading h3,.is-sinhala .review-heading>p:last-child,.is-sinhala .review-summary h4,.is-sinhala .review-summary dt,.is-sinhala .review-summary dd,.is-sinhala .edit-request,.is-sinhala .payment-card h4,.is-sinhala .attachments-card h4{font-family:"Noto Sans Sinhala",Arial,sans-serif;letter-spacing:0}
 @media(max-width:900px){.review-grid{grid-template-columns:1fr;gap:21px}.booking-review{max-width:640px}}
 @media(max-width:600px){.referral-banner{padding:12px;gap:10px}.review-heading h3{font-size:28px}.review-summary{padding:17px}.review-summary dl div{grid-template-columns:1fr;gap:3px}.package-card input:checked + .package-body{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.package-body{transition:none}.package-card input:checked + .package-body{transform:none}}
 
 /* Original peacock feather in the masthead. */
-.identity-seal{display:grid;place-items:center;flex:none;width:58px;height:58px;border:1px solid #c2985b;border-radius:8px;background:#eee9df;overflow:hidden;box-shadow:0 0 0 2px #2a1015,0 0 0 3px #9d7146}
+.identity-seal{display:grid;place-items:center;flex:none;width:58px;height:58px;border:2px solid #1a090b;border-radius:8px;background:#eee9df;overflow:hidden;box-shadow:0 0 0 1px #d1a66b,0 5px 14px 5px #000b}
 .identity-seal img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:600px){.identity-seal{width:44px;height:44px;border-radius:6px}}
 @media(max-width:360px){.identity-seal{display:grid;width:38px;height:38px}.identity-copy{padding-left:7px}}
+
+/* A small PNG seal marks the chosen session without covering its duration. */
+.package-card input:checked + .package-body:after{content:"";position:absolute;z-index:2;top:-12px;right:-12px;width:32px;height:32px;background:url("selected-check.png?v=20261213f") center/contain no-repeat;filter:drop-shadow(0 2px 3px #24120c75);pointer-events:none}
+@media(max-width:600px){.package-card input:checked + .package-body:after{top:-9px;right:-9px;width:29px;height:29px}}
