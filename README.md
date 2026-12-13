@@ -8,15 +8,10 @@ GitHub Pages publishes the `docs/` directory from the `main` branch. Keep `docs/
 
 The `.openai/hosting.json` file belongs to the separately registered ChatGPT Site. GitHub Pages uses the `dist/` directory through the workflow.
 
+## Editing packages
+
+Edit `docs/packages.js` on GitHub to change session prices, introductions, and feature lists in English and Sinhala. GitHub Pages publishes that file from `main` and `/docs`; changes go live after the Pages deployment. Keep `dist/packages.js` in sync if the separate preview site is used. The 90-minute package has a `price` of 5800 and a `referralPrice` of 4500, approximately 22% off.
+
 ## Referral invitations
 
-The 90-minute session is LKR 6,000 normally and LKR 5,000 through one of these distinct invitation links (LKR 1,000 off). The 30- and 60-minute rates are unchanged. Share a different link with each person who will refer clients, and keep a private record of who received which link:
-
-- https://deshanbasura.com/?ref=DB-A0F75568E1CA#packages
-- https://deshanbasura.com/?ref=DB-12AE8D4F786E#packages
-- https://deshanbasura.com/?ref=DB-3B10A18586F8#packages
-- https://deshanbasura.com/?ref=DB-D9E5B624FF09#packages
-- https://deshanbasura.com/?ref=DB-6E840B0AF1A5#packages
-- https://deshanbasura.com/?ref=DB-86A766B925F8#packages
-
-The site checks issued codes in `docs/script.js` (mirrored in `dist/script.js`). The discount applies only while a valid `ref` link is in the page URL; the code and discounted price are included in the WhatsApp request for manual attribution. GitHub Pages has no private database, so codes are not single-use and cannot enforce identity or redemption limits. To issue more links, generate random codes, add them to `issuedReferrals`, mirror and publish both script files, and share the matching URLs.
+Referral links are sent privately, not listed in this public repository. The site stores only SHA-256 digests of currently issued random codes in `docs/script.js`. The old published codes have been revoked. A valid `?ref=` link unlocks the 90-minute referral price; the code appears in the WhatsApp request for manual attribution. GitHub Pages has no private redemption database, so links can be reused or forwarded and cannot enforce identity or usage limits. To issue new links, generate random 24-hex-digit codes prefixed `DB-`, add their SHA-256 digests to `issuedReferralHashes`, mirror the script in `dist/`, and share the full links only through private channels.
