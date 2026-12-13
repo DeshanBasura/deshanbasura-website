@@ -293,3 +293,52 @@ body:not(.is-sinhala) .intro-bottom h1 em{display:block}
 /* A small PNG seal marks the chosen session without covering its duration. */
 .package-card input:checked + .package-body:after{content:"";position:absolute;z-index:2;top:-12px;right:-12px;width:32px;height:32px;background:url("selected-check.png?v=20261213f") center/contain no-repeat;filter:drop-shadow(0 2px 3px #24120c75);pointer-events:none}
 @media(max-width:600px){.package-card input:checked + .package-body:after{top:-9px;right:-9px;width:29px;height:29px}}
+
+/* Editorial introduction, with the chart as the first visual. */
+.identity-seal{width:64px;height:64px;border-color:#c99b62;background:radial-gradient(circle at 48% 42%,#a18c68 0,#61463a 42%,#24131b 78%);box-shadow:inset 0 0 11px #160a10b8,0 0 0 2px #1a0b10,0 5px 13px 4px #000b,0 0 19px #c58c4b38}
+.identity-seal img{width:125%;height:125%;filter:drop-shadow(0 3px 2px #10060a) drop-shadow(0 0 3px #140810)}
+.hero-panel .intro{min-height:700px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:38px 6% 54px;gap:18px 30px}
+.hero-panel .intro-bottom{max-width:520px;padding:24px 5px 24px 12px}
+.hero-panel .intro-bottom::before{inset:-23px -25px -25px -23px;background:radial-gradient(ellipse at 48% 47%,#f4e2caef 0,#f4e2cad3 54%,transparent 88%)}
+.hero-panel h1,body:not(.is-sinhala) .intro-bottom h1{font:400 clamp(38px,3.4vw,49px)/1.13 Georgia,"Times New Roman",serif;letter-spacing:-.035em;color:#2c170f}
+.hero-panel h1 em,body:not(.is-sinhala) .intro-bottom h1 em{display:inline;color:#81451f;font-weight:400}
+.hero-panel .intro-caption{max-width:475px;margin:21px 0 0;color:#493224;font:400 15px/1.65 "DM Sans",Arial,sans-serif}
+.hero-byline{display:flex;flex-direction:column;gap:4px;margin:25px 0 0;padding-left:14px;border-left:2px solid #ab7141;color:#3c2317}
+.hero-byline strong{font:600 15px/1.35 "DM Sans",Arial,sans-serif}
+.hero-byline span{font:500 11px/1.45 "DM Sans",Arial,sans-serif;letter-spacing:.05em;color:#714a31}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:13px 21px;margin-top:24px}
+.hero-actions .hero-cta{margin:0;padding:12px 17px}
+.hero-secondary{padding:8px 0;border-bottom:1px solid #9c693f;color:#69361f;font:600 13px/1.4 "DM Sans",Arial,sans-serif;text-decoration:none}
+.hero-secondary:hover{color:#3a1a12;border-color:#3a1a12}
+.hero-secondary:focus-visible{outline:2px solid #8d542d;outline-offset:4px}
+.hero-proof{margin:24px 0 0;padding-top:13px;border-top:1px solid #a8794d7a;color:#6d4a33;font:500 11px/1.5 "DM Sans",Arial,sans-serif;letter-spacing:.025em}
+.approach-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:30px;align-items:center;padding:27px 6%;border:1px solid #aa7139;border-top:1px solid #b78d5b;border-bottom:0;background:#ebd5b5}
+.approach-kicker{margin:0 0 5px;color:#86512c;font:700 10px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.17em}
+.approach-strip h2{margin:0;color:#382016;font:400 25px/1.24 Georgia,serif}
+.approach-strip>p{margin:0;color:#503725;font:14px/1.65 "DM Sans",Arial,sans-serif}
+.is-sinhala .hero-panel h1{font-family:"Noto Sans Sinhala",Arial,sans-serif;font-size:clamp(29px,2.8vw,39px);line-height:1.48;letter-spacing:0}
+.is-sinhala .hero-panel h1 em{font-style:normal}
+.is-sinhala .intro-caption,.is-sinhala .hero-byline strong,.is-sinhala .hero-byline span,.is-sinhala .hero-secondary,.is-sinhala .hero-proof,.is-sinhala .approach-strip{font-family:"Noto Sans Sinhala",Arial,sans-serif;letter-spacing:0}
+.is-sinhala .intro-caption{line-height:1.75}
+.is-sinhala .hero-proof{line-height:1.8}
+.is-sinhala .approach-strip h2{font-family:"Noto Sans Sinhala",Arial,sans-serif;font-size:21px;line-height:1.5}
+.is-sinhala .approach-strip>p{line-height:1.75}
+@media(max-width:900px){.hero-panel .intro{min-height:680px;grid-template-columns:1fr 1fr;gap:15px 22px}.hero-panel .rasi-art{width:min(100%,320px)}.hero-panel .intro-bottom{padding-left:3px}}
+@media(max-width:600px){
+  .identity-seal{width:46px;height:46px}
+  .hero-panel .intro{display:flex;min-height:0;padding:23px 18px 31px;gap:13px}
+  .hero-panel .rasi-art{width:min(100%,235px);margin:0 auto}
+  .hero-panel .intro-bottom,.is-sinhala .hero-panel .intro-bottom{max-width:none;padding:19px 8px 10px;text-align:center}
+  .hero-panel .intro-bottom::before{inset:-14px -14px -15px;background:radial-gradient(ellipse at center,#f4e2caf8 0,#f4e2cae8 69%,transparent 100%)}
+  .hero-panel h1,body:not(.is-sinhala) .intro-bottom h1{font-size:clamp(32px,8.2vw,42px);line-height:1.16}
+  .hero-panel .intro-caption{max-width:420px;margin:18px auto 0;font-size:13.5px;line-height:1.58}
+  .hero-byline{align-items:center;width:max-content;max-width:100%;margin:21px auto 0;padding:0 0 10px;border-left:0;border-bottom:1px solid #ab7141}
+  .hero-actions{justify-content:center;gap:11px 18px;margin-top:21px}
+  .hero-actions .hero-cta{padding:11px 15px}
+  .hero-proof{margin:21px auto 0;padding-top:12px;max-width:330px}
+  .approach-strip{grid-template-columns:1fr;gap:9px;padding:23px 20px}
+  .approach-strip h2{font-size:23px}.approach-strip>p{font-size:13px}
+  .is-sinhala .hero-panel h1{font-size:clamp(27px,7vw,34px);line-height:1.47}
+  .is-sinhala .hero-panel .intro-caption{font-size:13px;line-height:1.7}
+}
+@media(max-width:360px){.identity-seal{width:40px;height:40px}.hero-actions{flex-direction:column}.hero-proof{font-size:10px}}
