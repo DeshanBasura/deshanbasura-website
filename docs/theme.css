@@ -295,7 +295,7 @@ body:not(.is-sinhala) .intro-bottom h1 em{display:block}
 @media(max-width:600px){.package-card input:checked + .package-body:after{top:-9px;right:-9px;width:29px;height:29px}}
 
 /* Editorial introduction, with the chart as the first visual. */
-.identity-seal{width:64px;height:64px;border-color:#c99b62;background:radial-gradient(circle at 48% 42%,#a18c68 0,#61463a 42%,#24131b 78%);box-shadow:inset 0 0 11px #160a10b8,0 0 0 2px #1a0b10,0 5px 13px 4px #000b,0 0 19px #c58c4b38}
+.identity-seal{width:64px;height:64px;border:0;background:radial-gradient(circle at 48% 42%,#332326 0,#201218 48%,#130b11 78%);box-shadow:inset 0 0 11px #090407b8,0 5px 13px 4px #000b,0 0 19px #0009}
 .identity-seal img{width:125%;height:125%;filter:drop-shadow(0 3px 2px #10060a) drop-shadow(0 0 3px #140810)}
 .hero-panel .intro{min-height:700px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding:38px 6% 54px;gap:18px 30px}
 .hero-panel .intro-bottom{max-width:520px;padding:24px 5px 24px 12px}
