@@ -3,8 +3,8 @@
 window.consultationPackages = {
   30: {
     price: 2800,
-    en: {intro: 'Short consultations', features: ['Quick questions about events', 'Chart matching', 'Nāmakaraṇa: letters for baby names']},
-    si: {intro: 'කෙටි උපදේශනය', features: ['සිදුවීම් ගැන ඉක්මන් ප්‍රශ්න', 'කේන්දර ගැළපීම', 'නාමකරණය: බිළිඳාගේ නමට අකුරු']}
+    en: {intro: 'Short consultations', features: ['Quick questions about events', 'Chart matching', 'Nāmakaraṇa: letters for baby names', 'Thathkāla']},
+    si: {intro: 'කෙටි උපදේශනය', features: ['සිදුවීම් ගැන ඉක්මන් ප්‍රශ්න', 'කේන්දර ගැළපීම', 'නාමකරණය: බිළිඳාගේ නමට අකුරු', 'තත්කාල']}
   },
   60: {
     price: 3500,
