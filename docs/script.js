@@ -45,7 +45,12 @@ function renderPackages() {
     const card = radio.closest('.package-card');
     const words = session[currentLanguage];
     card.querySelector('.package-description').textContent = words.intro;
-    card.querySelectorAll('.package-features > span').forEach((el, index) => { el.textContent = words.features[index] || ''; });
+    const features = words.features.map(feature => {
+      const item = document.createElement('span');
+      item.textContent = feature;
+      return item;
+    });
+    card.querySelector('.package-features').replaceChildren(...features);
     if (radio.value === '90') {
       card.querySelector('.standard-price').textContent = money(session.price);
       card.querySelector('.referral-price').textContent = money(session.referralPrice);
@@ -55,7 +60,7 @@ function renderPackages() {
   const savings = ninety.price - ninety.referralPrice;
   sessionPrices[90] = money(referralCode ? ninety.referralPrice : ninety.price);
   referralBanner.querySelector('[data-i18n="referralBenefit"]').textContent = currentLanguage === 'si'
-    ? `මෙම යොමු කිරීමේ සබැඳියෙන් මිනිත්තු 90 උපදේශනය ${money(ninety.referralPrice)}කි (${Math.round(savings / ninety.price * 100)}%ක් පමණ වට්ටමක්).`
+    ? `මෙම යොමු කිරීමේ සබැඳියෙන් මිනිත්තු 90 ජ්‍යෝතිෂ උපදේශනය ${money(ninety.referralPrice)}කි (${Math.round(savings / ninety.price * 100)}%ක් පමණ වට්ටමක්).`
     : `The 90-minute reading is ${money(ninety.referralPrice)} with this referral link (about ${Math.round(savings / ninety.price * 100)}% off).`;
 }
 
@@ -140,7 +145,7 @@ document.getElementById('send-request').addEventListener('click', () => {
   const format = values.format === 'In person' ? text.inPerson : text.zoom;
   const referral = referralCode ? `\n${text.referralLabel}: ${referralCode}${chosen.value === '90' ? ` (${money(packageCatalog[90].price - packageCatalog[90].referralPrice)} off)` : ''}` : '';
   const message = currentLanguage === 'si'
-    ? `ආයුබෝවන් දේශාන්, මට උපදේශනයක් ඉල්ලීමට අවශ්‍යයි.\n\nනම: ${values.name}\nඋපදේශනය: ${session}\nඋපන් දිනය: ${values.birthDate}\nඋපන් වේලාව: ${values.birthTime}\nඋපන් ස්ථානය: ${values.birthPlace}\nප්‍රශ්න: ${values.questions}\nකැමති ආකාරය: ${format}\nකැමති දිනය/වේලාව: ${values.preferred || text.flexible}${referral}\n\nකරුණාකර ලබාගත හැකි වේලාවක් තහවුරු කරන්න. කේන්දරයේ ඡායාරූප මෙහි අමුණන්නම්. ගෙවීමෙන් පසු බැංකු රිසිට්පත එවන්නම්.`
+    ? `ආයුබෝවන් දේශාන්, මට ජ්‍යෝතිෂ උපදේශනයක් ඉල්ලීමට අවශ්‍යයි.\n\nනම: ${values.name}\nඋපදේශනය: ${session}\nඋපන් දිනය: ${values.birthDate}\nඋපන් වේලාව: ${values.birthTime}\nඋපන් ස්ථානය: ${values.birthPlace}\nප්‍රශ්න: ${values.questions}\nකැමති ආකාරය: ${format}\nකැමති දිනය/වේලාව: ${values.preferred || text.flexible}${referral}\n\nකරුණාකර ලබාගත හැකි වේලාවක් තහවුරු කරන්න. කේන්දරයේ ඡායාරූප මෙහි අමුණන්නම්. ගෙවීමෙන් පසු බැංකු රිසිට්පත එවන්නම්.`
     : `Hello Deshan, I would like to request a consultation.\n\nName: ${values.name}\nSession: ${session}\nDate of birth: ${values.birthDate}\nTime of birth: ${values.birthTime}\nPlace of birth: ${values.birthPlace}\nQuestions: ${values.questions}\nPreferred format: ${format}\nPreferred date/time: ${values.preferred || text.flexible}${referral}\n\nPlease confirm an available time. I can attach my horoscope photos here if I have them, and I will share the bank slip after payment.`;
   window.open(`https://wa.me/94771871020?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 });
