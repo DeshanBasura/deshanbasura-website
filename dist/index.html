@@ -25,7 +25,7 @@
     @media(max-width:900px){.intro{min-height:0;gap:24px}.rasi-art{width:min(100%,260px);margin:0 auto}.intro-bottom{max-width:none}.intro-caption{max-width:none}}
     @media(max-width:600px){.intro{gap:18px;padding:24px 20px 38px}.rasi-art{width:min(100%,205px)}h1{font-size:clamp(42px,10vw,55px)}.field-row{grid-template-columns:1fr}.intro-caption{max-width:none}}
   </style>
-  <link rel="stylesheet" href="theme.css?v=20261213b">
+  <link rel="stylesheet" href="theme.css?v=20261213c">
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -101,6 +101,10 @@
           <h2 id="packages-title" data-i18n="packagesTitle">Choose your session</h2>
           <p data-i18n="packagesIntro">Choose the time that suits your questions.</p>
         </div>
+        <div id="referral-banner" class="referral-banner" hidden role="status">
+          <span class="referral-seal" aria-hidden="true">✧</span>
+          <span><strong data-i18n="referralWelcome">Your invitation is ready.</strong> <span data-i18n="referralBenefit">The 90-minute reading is LKR 5,000 with this referral link (LKR 1,000 off).</span></span>
+        </div>
         <div class="package-grid">
           <label class="package-card">
             <input type="radio" name="package" value="30" form="booking-form" required>
@@ -118,7 +122,7 @@
               <span class="package-topline"><span class="package-number">02</span><span class="package-duration"><strong>60</strong> <span data-i18n="minutes">minutes</span></span></span>
               <span class="package-price">LKR 3,500</span>
               <span class="package-description" data-i18n="package60Intro">General consultations</span>
-              <span class="package-features"><span data-i18n="package60a">Best for returning clients</span><span data-i18n="package60b">Marriage, relationships and family matters</span><span data-i18n="package60c">Current and upcoming planetary periods (Daśās)</span><span data-i18n="package60d">Discussion of specific life areas</span><span data-i18n="package60e">Monthly transit analysis</span></span>
+              <span class="package-features"><span data-i18n="package60a">Suitable for new and existing clients</span><span data-i18n="package60b">Marriage, relationships and family matters</span><span data-i18n="package60c">Current and upcoming planetary periods (Daśās)</span><span data-i18n="package60d">Discussion of specific life areas</span><span data-i18n="package60e">Monthly transit analysis</span></span>
               <span class="package-select" data-i18n="chooseSession">Choose this session →</span>
             </span>
           </label>
@@ -126,7 +130,8 @@
             <input type="radio" name="package" value="90" form="booking-form" required>
             <span class="package-body">
               <span class="package-topline"><span class="package-number">03</span><span class="package-duration"><strong>90</strong> <span data-i18n="minutes">minutes</span></span></span>
-              <span class="package-price">LKR 5,000</span>
+              <span class="package-price"><span class="standard-price">LKR 6,000</span><span class="referral-price" hidden>LKR 5,000</span></span>
+              <span class="referral-teaser" data-i18n="referralTeaser">A referral invitation brings this to LKR 5,000.</span>
               <span class="package-description" data-i18n="package90Intro">An in-depth reading</span>
               <span class="package-features"><span data-i18n="package90a">Best for new clients</span><span data-i18n="package90b">Birth time rectification</span><span data-i18n="package90c">In-depth birth chart analysis</span><span data-i18n="package90d">In-depth karmic analysis and resolutions</span><span data-i18n="package90e">Spiritual inclinations and Devatās</span><span data-i18n="package90f">Important turning points and future opportunities</span><span data-i18n="package90g">Major life events and long-term prospects</span></span>
               <span class="package-select" data-i18n="chooseSession">Choose this session →</span>
@@ -157,9 +162,25 @@
             </div>
               </div>
               <div class="intake-finishing">
+                <div class="booking-next"><span aria-hidden="true">✧</span><p data-i18n="bookingNext">Review your request at the final step. Payment details will appear there.</p></div>
+                <button type="submit" class="submit-button"><span class="button-label"><span data-i18n="reviewButton">Review request</span></span><span class="button-arrow" aria-hidden="true">→</span></button>
+                <p class="privacy-note"><svg class="field-icon" aria-hidden="true"><use href="#icon-info"/></svg><span data-i18n="privacy">Your details open in WhatsApp for you to review before sending. For a two-person reading, you can share the second person's details in chat.</span></p>
+              </div>
+            </div>
+          </form>
+          <div id="booking-review" class="booking-review" hidden tabindex="-1" aria-labelledby="review-title">
+            <div class="review-heading"><p class="details-kicker" data-i18n="reviewKicker">04 / FINAL STEP</p><h3 id="review-title" data-i18n="reviewTitle">Your request is ready</h3><p data-i18n="reviewIntro">Check your session and details before opening WhatsApp.</p></div>
+            <div class="review-grid">
+              <div class="review-summary">
+                <h4 data-i18n="reviewSummary">Request summary</h4>
+                <dl id="review-fields"></dl>
+                <p id="review-referral" class="review-referral" hidden></p>
+                <button type="button" id="edit-request" class="edit-request" data-i18n="editRequest">← Edit details</button>
+              </div>
+              <div class="review-finishing">
                 <div class="payment-card">
                   <p class="payment-kicker" data-i18n="paymentKicker">BANK TRANSFER</p>
-                  <h3 data-i18n="bankHeading">Payment details</h3>
+                  <h4 data-i18n="bankHeading">Payment details</h4>
                   <dl>
                     <div><dt data-i18n="bankLabel">Bank</dt><dd>Sampath Bank</dd></div>
                     <div><dt data-i18n="accountLabel">Account number</dt><dd class="account-number">106952664487</dd></div>
@@ -169,24 +190,23 @@
                   <p class="payment-timing" data-i18n="paymentTiming">Please make the transfer after your appointment time is confirmed.</p>
                 </div>
                 <div class="attachments-card">
-                  <h3 data-i18n="attachmentsHeading">Attach in WhatsApp</h3>
+                  <h4 data-i18n="attachmentsHeading">Attach in WhatsApp</h4>
                   <ol>
                     <li data-i18n="horoscopePhoto">Clear photos of your horoscope, if you have one.</li>
                     <li data-i18n="bankSlip">A photo of your bank transfer slip after payment.</li>
                   </ol>
                   <p data-i18n="attachmentsNote">WhatsApp opens with your request. Send horoscope photos in the chat; share the bank slip there after payment.</p>
                 </div>
-            <button type="submit" class="submit-button"><span class="button-label"><svg class="whatsapp-icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg><span data-i18n="submit">Continue to WhatsApp</span></span><span class="button-arrow" aria-hidden="true">→</span></button>
-            <p class="privacy-note"><svg class="field-icon" aria-hidden="true"><use href="#icon-info"/></svg><span data-i18n="privacy">Your details open in WhatsApp for you to review before sending. For a two-person reading, you can share the second person’s details in chat.</span></p>
+                <button type="button" id="send-request" class="submit-button"><span class="button-label"><svg class="whatsapp-icon" aria-hidden="true"><use href="#icon-whatsapp"/></svg><span data-i18n="submit">Continue to WhatsApp</span></span><span class="button-arrow" aria-hidden="true">→</span></button>
               </div>
             </div>
-          </form>
+          </div>
         </section>
     </main>
 
     <footer><span data-i18n="footer">DESHAN BHASURA · JYOTIṢA</span><a href="https://wa.me/94771871020" target="_blank" rel="noopener noreferrer" data-i18n="contact">WhatsApp +94 77 187 1020</a><span>© <span id="year"></span></span></footer>
   </div>
-<script src="language.js?v=20261213b"></script>
-<script src="script.js?v=20261213b"></script>
+<script src="language.js?v=20261213c"></script>
+<script src="script.js?v=20261213c"></script>
 </body>
 </html>
