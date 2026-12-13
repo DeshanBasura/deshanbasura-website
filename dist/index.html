@@ -25,7 +25,7 @@
     @media(max-width:900px){.intro{min-height:0;gap:24px}.rasi-art{width:min(100%,260px);margin:0 auto}.intro-bottom{max-width:none}.intro-caption{max-width:none}}
     @media(max-width:600px){.intro{gap:18px;padding:24px 20px 38px}.rasi-art{width:min(100%,205px)}h1{font-size:clamp(42px,10vw,55px)}.field-row{grid-template-columns:1fr}.intro-caption{max-width:none}}
   </style>
-  <link rel="stylesheet" href="theme.css?v=20261208a">
+  <link rel="stylesheet" href="theme.css?v=20261213a">
 </head>
 <body>
   <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -46,6 +46,46 @@
     </header>
 
     <main id="top" class="folio">
+      <section id="packages" class="packages" aria-labelledby="packages-title">
+        <div class="packages-heading">
+          <p class="packages-kicker" data-i18n="packagesKicker">THREE WAYS TO BEGIN</p>
+          <h2 id="packages-title" data-i18n="packagesTitle">Choose your session</h2>
+          <p data-i18n="packagesIntro">Choose the time that suits your questions.</p>
+        </div>
+        <div class="package-grid">
+          <label class="package-card">
+            <input type="radio" name="package" value="30" form="booking-form" required>
+            <span class="package-body">
+              <span class="package-topline"><span class="package-number">01</span><span class="package-duration"><strong>30</strong> <span data-i18n="minutes">minutes</span></span></span>
+              <span class="package-price">LKR 2,800</span>
+              <span class="package-description" data-i18n="package30Intro">Short consultations</span>
+              <span class="package-features"><span data-i18n="package30a">Quick questions about events</span><span data-i18n="package30b">Chart matching</span><span data-i18n="package30c">Nāmakaraṇa: letters for baby names</span></span>
+              <span class="package-select" data-i18n="chooseSession">Choose this session →</span>
+            </span>
+          </label>
+          <label class="package-card">
+            <input type="radio" name="package" value="60" form="booking-form" required>
+            <span class="package-body">
+              <span class="package-topline"><span class="package-number">02</span><span class="package-duration"><strong>60</strong> <span data-i18n="minutes">minutes</span></span></span>
+              <span class="package-price">LKR 3,500</span>
+              <span class="package-description" data-i18n="package60Intro">General consultations</span>
+              <span class="package-features"><span data-i18n="package60a">Best for returning clients</span><span data-i18n="package60b">Marriage, relationships and family matters</span><span data-i18n="package60c">Current and upcoming planetary periods (Daśās)</span><span data-i18n="package60d">Discussion of specific life areas</span><span data-i18n="package60e">Monthly transit analysis</span></span>
+              <span class="package-select" data-i18n="chooseSession">Choose this session →</span>
+            </span>
+          </label>
+          <label class="package-card">
+            <input type="radio" name="package" value="90" form="booking-form" required>
+            <span class="package-body">
+              <span class="package-topline"><span class="package-number">03</span><span class="package-duration"><strong>90</strong> <span data-i18n="minutes">minutes</span></span></span>
+              <span class="package-price">LKR 5,000</span>
+              <span class="package-description" data-i18n="package90Intro">An in-depth reading</span>
+              <span class="package-features"><span data-i18n="package90a">Best for new clients</span><span data-i18n="package90b">Birth time rectification</span><span data-i18n="package90c">In-depth birth chart analysis</span><span data-i18n="package90d">In-depth karmic analysis and resolutions</span><span data-i18n="package90e">Spiritual inclinations and Devatās</span><span data-i18n="package90f">Important turning points and future opportunities</span><span data-i18n="package90g">Major life events and long-term prospects</span></span>
+              <span class="package-select" data-i18n="chooseSession">Choose this session →</span>
+            </span>
+          </label>
+        </div>
+        <a class="packages-continue" href="#request" data-i18n="continueForm">Continue to the request form ↓</a>
+      </section>
       <div class="folio-inner">
         <section class="intro" aria-labelledby="page-title">
           <div class="intro-top"><span class="ornament-line"></span><span data-i18n="eyebrow">PERSONAL CONSULTATIONS</span><span class="ornament-line"></span></div>
@@ -93,12 +133,12 @@
           </div>
         </section>
 
-        <section class="form-panel" aria-label="Consultation request" data-i18n-aria-label="formHeading">
+        <section id="request" class="form-panel" aria-label="Consultation request" data-i18n-aria-label="formHeading">
           <div class="form-heading"><span class="form-icon" aria-hidden="true">✧</span><p><span data-i18n="name">DESHAN BHASURA</span> <span class="form-title" data-i18n="role">VEDIC SCHOLAR &amp; ASTROLOGER</span></p><h2 data-i18n="formHeading">Consultation Request</h2><span class="heading-flourish" aria-hidden="true">✦</span></div>
           <form id="booking-form">
             <div class="field-row">
               <label><span class="label-text"><svg class="field-icon"><use href="#icon-user"/></svg><span data-i18n="fullName">Full name</span></span><input name="name" autocomplete="name" required placeholder="Your full name" data-i18n-placeholder="namePlaceholder"></label>
-              <label><span class="label-text"><svg class="field-icon"><use href="#icon-layers"/></svg><span data-i18n="consultation">Consultation</span></span><select name="service" required><option value="" data-i18n="selectOne">Select one</option><option value="General consultation" data-i18n="general">General consultation</option><option value="Childbirth &amp; progeny" data-i18n="childbirth">Childbirth &amp; progeny</option><option value="Porondam &amp; compatibility" data-i18n="porondam">Porondam &amp; compatibility</option><option value="Baby naming" data-i18n="naming">Baby naming</option></select></label>
+              <div class="selected-session" aria-live="polite"><span class="label-text"><svg class="field-icon"><use href="#icon-layers"/></svg><span data-i18n="yourSession">Your session</span></span><a href="#packages" id="selected-session" data-i18n="selectPackage">Choose a session above</a></div>
             </div>
             <div class="field-row">
               <label><span class="label-text"><svg class="field-icon"><use href="#icon-calendar"/></svg><span data-i18n="birthDate">Date of birth</span></span><input name="birthDate" type="date" required></label>
@@ -119,7 +159,7 @@
 
     <footer><span data-i18n="footer">DESHAN BHASURA · JYOTIṢA</span><a href="https://wa.me/94771871020" target="_blank" rel="noopener noreferrer" data-i18n="contact">WhatsApp +94 77 187 1020</a><span>© <span id="year"></span></span></footer>
   </div>
-<script src="language.js?v=20261208c"></script>
-<script src="script.js?v=20261208a"></script>
+<script src="language.js?v=20261213a"></script>
+<script src="script.js?v=20261213a"></script>
 </body>
 </html>

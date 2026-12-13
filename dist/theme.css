@@ -152,3 +152,43 @@ input,select,textarea{border-color:#bd9876;border-radius:5px;background:#fff3dfb
   .is-sinhala .button-arrow{right:11px}
 }
 @media(max-width:360px){.identity-seal{display:none}.masthead{height:69px}.intro{padding-left:14px;padding-right:14px}.form-panel{padding-left:12px;padding-right:12px}}
+
+/* Three session choices on the same parchment as the request form. */
+.packages{padding:31px 36px 28px;border:1px solid #aa7139;border-bottom:0;border-radius:12px 12px 0 0;background:radial-gradient(circle at 50% 0,#fff4de 0,#f2dfc4 55%,#e8cfae 100%)}
+.packages-heading{text-align:center;margin:0 auto 23px}
+.packages-kicker{margin:0 0 5px;color:#87542e;font:700 10px/1.5 "DM Sans",Arial,sans-serif;letter-spacing:.18em}
+.packages-heading h2{margin:0;color:#32170f;font:400 clamp(27px,3vw,36px)/1.2 Georgia,serif;letter-spacing:-.025em}
+.packages-heading>p:last-child{margin:8px 0 0;color:#634b38;font:14px/1.45 "DM Sans",Arial,sans-serif}
+.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:stretch}
+.package-card{position:relative;display:block;min-width:0;cursor:pointer}
+.package-card input{position:absolute;left:12px;top:12px;width:1px;height:1px;min-height:1px;margin:0;padding:0;border:0;opacity:0}
+.package-body{display:flex;flex-direction:column;min-height:100%;padding:20px 21px 18px;border:1px solid #bd9b72;border-radius:5px;background:#fbefdca6;box-shadow:0 3px 11px #693e2512;transition:background .2s,border-color .2s,box-shadow .2s;min-width:0}
+.package-card:hover .package-body{border-color:#8c5a34;background:#fff3e1}
+.package-card input:checked + .package-body{border-color:#7c351e;background:#fff3dd;box-shadow:inset 0 0 0 2px #ad7146,0 5px 15px #63341e2b}
+.package-card input:focus-visible + .package-body{outline:3px solid #8e5227;outline-offset:3px}
+.package-topline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:#512a1c}
+.package-number{font:600 11px/1 "DM Sans",Arial,sans-serif;color:#976b45;letter-spacing:.18em}
+.package-duration{font:500 13px/1.1 "DM Sans",Arial,sans-serif;white-space:nowrap}
+.package-duration strong{font:400 38px/1 Georgia,serif;letter-spacing:-.05em}
+.package-price{display:block;margin-top:4px;color:#843f1c;font:700 17px/1.4 "DM Sans",Arial,sans-serif}
+.package-description{display:block;margin:16px 0 13px;padding-bottom:12px;border-bottom:1px solid #c9ab85;color:#301b12;font:600 16px/1.4 "DM Sans",Arial,sans-serif}
+.package-features{display:block;margin-bottom:20px;color:#4a3526;font:13px/1.45 "DM Sans",Arial,sans-serif}
+.package-features>span{display:block;position:relative;padding:0 0 8px 15px}
+.package-features>span:before{content:"◆";position:absolute;left:0;top:.38em;color:#aa7642;font-size:6px}
+.package-select{display:block;margin-top:auto;padding-top:12px;border-top:1px solid #d0b392;color:#742f1c;font:700 12px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.02em}
+.package-card input:checked + .package-body .package-select{color:#32160f}
+.packages-continue{display:table;margin:23px auto 0;color:#71391f;border-bottom:1px solid currentColor;font:600 13px/1.5 "DM Sans",Arial,sans-serif}
+.packages-continue:hover{color:#3b1c14}
+.packages + .folio-inner{border-radius:0 0 12px 12px}
+.selected-session{margin-bottom:14px;color:#3c2015;font:700 11px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;min-width:0}
+.selected-session a{display:flex;align-items:center;min-height:42px;margin-top:5px;padding:8px 15px;border:1px solid #bd9876;border-radius:5px;background:#fff3dfba;color:#79411f;font:500 14px/1.4 "DM Sans",Arial,sans-serif;letter-spacing:0;text-transform:none}
+.selected-session a:hover{text-decoration:underline;text-underline-offset:3px}
+.is-sinhala .packages-kicker,.is-sinhala .packages-heading h2,.is-sinhala .packages-heading>p:last-child,.is-sinhala .package-duration,.is-sinhala .package-description,.is-sinhala .package-features,.is-sinhala .package-select,.is-sinhala .packages-continue,.is-sinhala .selected-session,.is-sinhala .selected-session a{font-family:"Noto Sans Sinhala",Arial,sans-serif;letter-spacing:0}
+.is-sinhala .packages-heading h2{font-size:28px;line-height:1.5}
+.is-sinhala .package-description{line-height:1.6}
+.is-sinhala .package-features{line-height:1.65}
+.is-sinhala .package-select,.is-sinhala .packages-continue{line-height:1.7}
+.is-sinhala .package-duration strong{font-family:Georgia,serif}
+@media(max-width:850px){.package-grid{grid-template-columns:1fr}.package-body{min-height:0}.packages{padding:27px 26px}}
+@media(max-width:600px){.packages{padding:23px 15px 25px;border-radius:9px 9px 0 0}.packages-heading{margin-bottom:20px}.packages-heading h2{font-size:29px}.package-grid{gap:12px}.package-body{padding:17px 18px}.package-features{font-size:13px}.packages + .folio-inner{border-radius:0 0 9px 9px}.is-sinhala .packages-heading h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.package-body{transition:none}}
