@@ -27,6 +27,13 @@ async function verifyReferral() {
 }
 
 const packageCatalog = window.consultationPackages;
+let whatsappNumber = '94771871020';
+// Editable GitHub content uses a unique URL on each load, so a new Pages deployment is visible after refresh.
+const freshJson = async path => {
+  const response = await fetch(`${path}?updated=${Date.now()}`, {cache: 'no-store'});
+  if (!response.ok) throw new Error(`Content unavailable: ${path}`);
+  return response.json();
+};
 const money = amount => `LKR ${Number(amount).toLocaleString('en-US')}`;
 const sessionPrices = {30: money(packageCatalog[30].price), 60: money(packageCatalog[60].price), 90: money(packageCatalog[90].price)};
 const sessionRadios = document.querySelectorAll('input[name="package"]');
@@ -147,7 +154,39 @@ document.getElementById('send-request').addEventListener('click', () => {
   const message = currentLanguage === 'si'
     ? `ආයුබෝවන් දේශාන්, මට ජ්‍යෝතිෂ උපදේශනයක් ඉල්ලීමට අවශ්‍යයි.\n\nනම: ${values.name}\nඋපදේශනය: ${session}\nඋපන් දිනය: ${values.birthDate}\nඋපන් වේලාව: ${values.birthTime}\nඋපන් ස්ථානය: ${values.birthPlace}\nප්‍රශ්න: ${values.questions}\nකැමති ආකාරය: ${format}\nකැමති දිනය/වේලාව: ${values.preferred || text.flexible}${referral}\n\nකරුණාකර ලබාගත හැකි වේලාවක් තහවුරු කරන්න. කේන්දරයේ ඡායාරූප මෙහි අමුණන්නම්. ගෙවීමෙන් පසු බැංකු රිසිට්පත එවන්නම්.`
     : `Hello Deshan, I would like to request a consultation.\n\nName: ${values.name}\nSession: ${session}\nDate of birth: ${values.birthDate}\nTime of birth: ${values.birthTime}\nPlace of birth: ${values.birthPlace}\nQuestions: ${values.questions}\nPreferred format: ${format}\nPreferred date/time: ${values.preferred || text.flexible}${referral}\n\nPlease confirm an available time. I can attach my horoscope photos here if I have them, and I will share the bank slip after payment.`;
-  window.open(`https://wa.me/94771871020?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 });
 
 const referralReady = verifyReferral().catch(() => {});
+
+async function loadEditableContent() {
+  const paths = ['content/site.en.json', 'content/site.si.json', 'content/packages.json', 'content/details.json'];
+  const results = await Promise.allSettled(paths.map(freshJson));
+  for (const [index, language] of ['en', 'si'].entries()) {
+    const result = results[index];
+    if (result.status === 'fulfilled' && result.value && typeof result.value === 'object') Object.assign(copy[language], result.value);
+  }
+  const packages = results[2];
+  if (packages.status === 'fulfilled') {
+    for (const id of ['30', '60', '90']) {
+      const item = packages.value[id];
+      if (item && Number.isFinite(item.price) && Array.isArray(item.en?.features) && Array.isArray(item.si?.features)) {
+        packageCatalog[id] = item;
+        sessionPrices[id] = money(item.price);
+      }
+    }
+  }
+  const details = results[3];
+  if (details.status === 'fulfilled') {
+    const values = details.value;
+    for (const key of ['bank', 'accountNumber', 'accountName', 'branch']) {
+      if (typeof values[key] === 'string') document.querySelector(`[data-detail="${key}"]`).textContent = values[key];
+    }
+    if (/^\d{8,15}$/.test(values.whatsappNumber || '')) {
+      whatsappNumber = values.whatsappNumber;
+      document.querySelector('footer a[href^="https://wa.me/"]').href = `https://wa.me/${whatsappNumber}`;
+    }
+  }
+  setLanguage(currentLanguage);
+}
+loadEditableContent().catch(console.error);

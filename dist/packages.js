@@ -1,10 +1,9 @@
-// Edit this file to change session prices and descriptions. GitHub Pages serves docs/.
-// Keep dist/packages.js in sync if the separate preview site is used.
+// Fallback package data. Edit content/packages.json on GitHub for live prices and descriptions.
 window.consultationPackages = {
   30: {
     price: 2800,
-    en: {intro: 'Short consultations', features: ['Quick questions about events', 'Chart matching', 'Nāmakaraṇa: letters for baby names', 'Thathkāla : Praśna Chart Analysis']},
-    si: {intro: 'කෙටි ජ්‍යෝතිෂ උපදේශනය', features: ['සිදුවීම් ගැන කෙටි ප්‍රශ්න', 'කේන්දර ගැළපීම', 'නාමකරණය: බිළිඳාට නම් තැබීමට අකුරු', 'තත්කාල: ප්‍රශ්න ඇසීමට']}
+    en: {intro: 'Short consultations', features: ['Quick questions about events', 'Chart matching', 'Nāmakaraṇa: letters for baby names', 'Thathkāla']},
+    si: {intro: 'කෙටි ජ්‍යෝතිෂ උපදේශනය', features: ['සිදුවීම් ගැන කෙටි ප්‍රශ්න', 'කේන්දර ගැළපීම', 'නාමකරණය: බිළිඳාට නම් තැබීමට අකුරු', 'තත්කාල']}
   },
   60: {
     price: 3500,

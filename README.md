@@ -1,17 +1,25 @@
-# Deshan Bhasura — Jyotiṣa consultations
+# Deshan Bhasura · Jyotiṣa consultations
 
-A static, serverless consultation website. Open `dist/index.html` locally to review it. The booking form prepares a WhatsApp message for the visitor to send; it does not store submitted details on a server.
+A static, serverless website. GitHub Pages publishes **`docs/` on `main`**. The booking form prepares a WhatsApp message and does not store requests on a server. `dist/` mirrors `docs/` for the separate preview site.
 
-## Publishing
+## Edit the website on GitHub
 
-GitHub Pages publishes the `docs/` directory from the `main` branch. Keep `docs/` and `dist/` in sync when editing the website. In the repository's **Settings → Pages**, select **Deploy from a branch**, then `main` and `/docs`.
+| What to update | File on `main` |
+| --- | --- |
+| English page text, headings, menu and descriptions | `docs/content/site.en.json` |
+| Sinhala page text | `docs/content/site.si.json` |
+| Package prices, referral price, feature lists and both languages | `docs/content/packages.json` |
+| WhatsApp number and final-stage bank details | `docs/content/details.json` |
+| About page in English / Sinhala | `docs/content/about.en.md` / `about.si.md` |
+| Article posts in English / Sinhala | `docs/content/articles/<slug>.en.md` / `<slug>.si.md` |
+| Article titles, summaries, dates and order | `docs/content/articles/index.json` |
 
-The `.openai/hosting.json` file belongs to the separately registered ChatGPT Site. GitHub Pages uses the `dist/` directory through the workflow.
+Click the file in GitHub, choose **Edit**, then **Commit changes** to `main`. Wait for the **pages build and deployment** action to finish successfully, then refresh the site. The website fetches each editable content file with a fresh URL, so visitors see the new version after the Pages deployment without changing script version numbers. The HTML and JavaScript contain fallback copy for an unavailable content request; edit the JSON and Markdown files above for routine updates.
 
-## Editing packages
+When adding an article, create two Markdown files named `<slug>.en.md` and `<slug>.si.md`, then add one object with the same `slug` to `index.json`. Slugs use lowercase letters, numbers and hyphens. The list uses `index.json`, so a post without a matching entry does not appear. Markdown supports headings, paragraphs, lists, quotes, links, bold, italics and inline code. `docs/.nojekyll` keeps the Markdown files available as source text.
 
-Edit `docs/packages.js` on GitHub to change session prices, introductions, and feature lists in English and Sinhala. GitHub Pages publishes that file from `main` and `/docs`; changes go live after the Pages deployment. Keep `dist/packages.js` in sync if the separate preview site is used. The 90-minute package has a `price` of 5800 and a `referralPrice` of 4500, approximately 22% off.
+The language switch starts in English for a new visitor. A visitor's manual choice persists in that browser. Editing a translation never triggers automatic language detection. If you edit locally, mirror the changed `docs/` files into `dist/` for the separate preview.
 
 ## Referral invitations
 
-Referral links are sent privately, not listed in this public repository. The site stores only SHA-256 digests of currently issued random codes in `docs/script.js`. The old published codes have been revoked. A valid `?ref=` link unlocks the 90-minute referral price; the code appears in the WhatsApp request for manual attribution. GitHub Pages has no private redemption database, so links can be reused or forwarded and cannot enforce identity or usage limits. To issue new links, generate random 24-hex-digit codes prefixed `DB-`, add their SHA-256 digests to `issuedReferralHashes`, mirror the script in `dist/`, and share the full links only through private channels.
+Referral links are shared privately, not listed here. Only SHA-256 digests of issued codes live in `docs/script.js`. The discount is applied after a valid `?ref=` code is verified. GitHub Pages has no private redemption database, so links can be reused or forwarded; it cannot enforce one use per person.

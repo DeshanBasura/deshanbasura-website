@@ -1,5 +1,4 @@
-// Edit this file to change session prices and descriptions. GitHub Pages serves docs/.
-// Keep dist/packages.js in sync if the separate preview site is used.
+// Fallback package data. Edit content/packages.json on GitHub for live prices and descriptions.
 window.consultationPackages = {
   30: {
     price: 2800,
