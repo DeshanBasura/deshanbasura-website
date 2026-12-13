@@ -6,16 +6,7 @@ const issuedReferrals = new Set([
   'DB-D9E5B624FF09', 'DB-6E840B0AF1A5', 'DB-86A766B925F8'
 ]);
 const queryReferral = new URLSearchParams(location.search).get('ref')?.trim().toUpperCase();
-let referralCode = null;
-if (queryReferral && issuedReferrals.has(queryReferral)) {
-  referralCode = queryReferral;
-  try { localStorage.setItem('deshan-referral', referralCode); } catch (_) { /* URL still works. */ }
-} else {
-  try {
-    const saved = localStorage.getItem('deshan-referral');
-    if (issuedReferrals.has(saved)) referralCode = saved;
-  } catch (_) { /* Storage may be disabled. */ }
-}
+const referralCode = issuedReferrals.has(queryReferral) ? queryReferral : null;
 
 const sessionPrices = {30: 'LKR 2,800', 60: 'LKR 3,500', 90: referralCode ? 'LKR 5,000' : 'LKR 6,000'};
 const sessionRadios = document.querySelectorAll('input[name="package"]');
