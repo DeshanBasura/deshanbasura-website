@@ -20,9 +20,16 @@ async function refresh() {
   document.body.dataset.contentReady = 'false';
   controls.forEach(control => { control.disabled = true; });
   try {
-    await loadContent(booking);
-    page ||= await import(booking ? './script.js' : './editorial.js');
-    await page.refreshContent();
+    if (booking) {
+      await loadContent(true);
+      page ||= await import('./script.js');
+      await page.refreshContent();
+    } else {
+      // Editorial copy and Markdown are independent; start both requests together.
+      const copyRequest = loadContent(false);
+      page ||= await import('./editorial.js');
+      await Promise.all([copyRequest, page.refreshContent()]);
+    }
     setLanguage(currentLanguage);
     document.body.dataset.contentReady = 'true';
     status.hidden = true;

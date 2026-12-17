@@ -3,6 +3,19 @@ import { currentLanguage } from './language.js';
 const pageKind = document.body.dataset.page;
 let entries = [];
 let renderVersion = 0;
+const markdownRequests = new Map();
+
+function markdownFor(path) {
+  if (!markdownRequests.has(path)) markdownRequests.set(path, fresh(path).then(response => response.text()));
+  return markdownRequests.get(path);
+}
+
+function displayDate(value, language) {
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat(language === 'si' ? 'si-LK' : 'en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+  }).format(date);
+}
 
 function inlineMarkdown(parent, source) {
   const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`/g;
@@ -27,6 +40,7 @@ function inlineMarkdown(parent, source) {
 
 function showMarkdown(container, markdown, skipTitle = false) {
   container.replaceChildren();
+  container.setAttribute('aria-busy', 'false');
   let paragraph = [];
   let list = null;
   const flush = () => {
@@ -68,11 +82,12 @@ async function renderPage() {
     document.title = `${strings.articlesHeading} · Deshan Bhasura`;
     const list = document.getElementById('article-list');
     list.replaceChildren();
+    list.setAttribute('aria-busy', 'false');
     if (!entries.length) { list.textContent = strings.articleMissing; return; }
     for (const entry of entries) {
       const info = entry[lang] || entry.en;
       const card = document.createElement('article'); card.className = 'article-card';
-      const date = document.createElement('time'); date.dateTime = entry.date; date.textContent = entry.date;
+      const date = document.createElement('time'); date.dateTime = entry.date; date.textContent = displayDate(entry.date, lang);
       const heading = document.createElement('h2');
       const link = document.createElement('a'); link.href = `article.html?slug=${encodeURIComponent(entry.slug)}`; link.textContent = info.title;
       heading.append(link);
@@ -86,33 +101,42 @@ async function renderPage() {
   if (pageKind === 'about') {
     document.title = `${strings.aboutHeading} · Deshan Bhasura`;
     try {
-      const markdown = await (await fresh(`content/about.${lang}.md`)).text();
+      const markdown = await markdownFor(`content/about.${lang}.md`);
       if (version === renderVersion) showMarkdown(container, markdown);
-    } catch { if (version === renderVersion) container.textContent = strings.articleMissing; }
+    } catch { if (version === renderVersion) { container.textContent = strings.articleMissing; container.setAttribute('aria-busy', 'false'); } }
     return;
   }
   const slug = new URLSearchParams(location.search).get('slug');
   const entry = entries.find(item => item.slug === slug && /^[a-z0-9-]+$/.test(slug));
-  if (!entry) { container.textContent = strings.articleMissing; return; }
+  if (!entry) { container.textContent = strings.articleMissing; container.setAttribute('aria-busy', 'false'); return; }
   const info = entry[lang] || entry.en;
   document.getElementById('article-title').textContent = info.title;
-  document.getElementById('article-date').textContent = entry.date;
+  document.getElementById('article-date').textContent = displayDate(entry.date, lang);
   document.title = `${info.title} · Deshan Bhasura`;
   document.querySelector('meta[name="description"]').content = info.summary;
   try {
-    const markdown = await (await fresh(`content/articles/${slug}.${lang}.md`)).text();
+    const markdown = await markdownFor(`content/articles/${slug}.${lang}.md`);
     if (version === renderVersion) showMarkdown(container, markdown, true);
-  } catch { if (version === renderVersion) container.textContent = strings.articleMissing; }
+  } catch { if (version === renderVersion) { container.textContent = strings.articleMissing; container.setAttribute('aria-busy', 'false'); } }
 }
 
 document.addEventListener('languagechange', () => { renderPage().catch(console.error); });
 export async function refreshContent() {
-  if (pageKind !== 'about') {
-    const data = await (await fresh('content/articles/index.json')).json();
-    if (!Array.isArray(data) || data.some(item => !item || !/^[a-z0-9-]+$/.test(item.slug) ||
-      typeof item.date !== 'string' || ['en', 'si'].some(lang => typeof item[lang]?.title !== 'string' || typeof item[lang]?.summary !== 'string'))) {
-      throw new Error('Check the article entries in content/articles/index.json.');
-    }
-    entries = data;
+  markdownRequests.clear();
+  if (pageKind === 'about') {
+    await Promise.all(['en', 'si'].map(lang => markdownFor(`content/about.${lang}.md`)));
+    return;
   }
+  const indexRequest = fresh('content/articles/index.json').then(response => response.json());
+  const slug = pageKind === 'article' ? new URLSearchParams(location.search).get('slug') : null;
+  const markdown = slug && /^[a-z0-9-]+$/.test(slug)
+    ? Promise.all(['en', 'si'].map(lang => markdownFor(`content/articles/${slug}.${lang}.md`)))
+    : Promise.resolve();
+  const [data, markdownError] = await Promise.all([indexRequest, markdown.then(() => null, error => error)]);
+  if (!Array.isArray(data) || data.some(item => !item || !/^[a-z0-9-]+$/.test(item.slug) ||
+    typeof item.date !== 'string' || ['en', 'si'].some(lang => typeof item[lang]?.title !== 'string' || typeof item[lang]?.summary !== 'string'))) {
+    throw new Error('Check the article entries in content/articles/index.json.');
+  }
+  if (data.some(item => item.slug === slug) && markdownError) throw markdownError;
+  entries = data;
 }
