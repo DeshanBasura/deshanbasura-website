@@ -1,4 +1,4 @@
-# Deshan Bhasura � Jyoti?a consultations
+# Deshan Bhasura · Jyotiṣa consultations
 
 A static, serverless website. GitHub Pages and the preview site both serve **`docs/` on `main`**. The booking form prepares a WhatsApp message and does not store requests on a server. There is one site tree to edit.
 
@@ -62,4 +62,3 @@ Clone `https://github.com/DeshanBasura/deshanbasura-website.git` once. Then edit
 ## Referral invitations
 
 Referral links are shared privately, not listed here. Only SHA-256 digests of issued codes live in `docs/script.js`. The discount is applied after a valid `?ref=` code is verified. GitHub Pages has no private redemption database, so links can be reused or forwarded; it cannot enforce one use per person.
-
