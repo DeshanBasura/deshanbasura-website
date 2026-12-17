@@ -10,11 +10,9 @@ function markdownFor(path) {
   return markdownRequests.get(path);
 }
 
-function displayDate(value, language) {
-  const date = new Date(`${value}T00:00:00Z`);
-  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat(language === 'si' ? 'si-LK' : 'en-GB', {
-    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
-  }).format(date);
+function displayDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  return match ? `${match[3]}.${match[2]}.${match[1]}` : value;
 }
 
 function inlineMarkdown(parent, source) {
@@ -87,7 +85,7 @@ async function renderPage() {
     for (const entry of entries) {
       const info = entry[lang] || entry.en;
       const card = document.createElement('article'); card.className = 'article-card';
-      const date = document.createElement('time'); date.dateTime = entry.date; date.textContent = displayDate(entry.date, lang);
+      const date = document.createElement('time'); date.dateTime = entry.date; date.textContent = displayDate(entry.date);
       const heading = document.createElement('h2');
       const link = document.createElement('a'); link.href = `article.html?slug=${encodeURIComponent(entry.slug)}`; link.textContent = info.title;
       heading.append(link);
@@ -111,7 +109,7 @@ async function renderPage() {
   if (!entry) { container.textContent = strings.articleMissing; container.setAttribute('aria-busy', 'false'); return; }
   const info = entry[lang] || entry.en;
   document.getElementById('article-title').textContent = info.title;
-  document.getElementById('article-date').textContent = displayDate(entry.date, lang);
+  document.getElementById('article-date').textContent = displayDate(entry.date);
   document.title = `${info.title} · Deshan Bhasura`;
   document.querySelector('meta[name="description"]').content = info.summary;
   try {
