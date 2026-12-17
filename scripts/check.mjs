@@ -26,7 +26,7 @@ for (const file of await readdir(docs)) {
     if (/^(?:https?:|data:|#)/.test(match[1])) continue;
     await access(resolve(docs, match[1].split(/[?#]/)[0]));
   }
-  assert.equal((html.match(/type="module" src="app.js"/g) || []).length, 1, `${file}: expected one application entry point`);
+  assert.equal((html.match(/type="module" src="app.js(?:\?v=[\w-]+)?"/g) || []).length, 1, `${file}: expected one application entry point`);
 }
 
 const articles = await json('content/articles/index.json');
@@ -51,7 +51,7 @@ for (const directory of ['docs', 'scripts', 'tests']) {
     execFileSync(process.execPath, ['--check', path], { stdio: 'pipe' });
     const source = await readFile(path, 'utf8');
     for (const match of source.matchAll(/(?:from\s+|import\()['"](\.[^'"]+)['"]/g)) {
-      await access(resolve(dirname(path), match[1]));
+      await access(resolve(dirname(path), match[1].split('?')[0]));
     }
   }
 }
