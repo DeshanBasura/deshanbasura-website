@@ -1,4 +1,4 @@
-# Deshan Bhasura · Jyotiṣa consultations
+# Deshan Bhasura � Jyoti?a consultations
 
 A static, serverless website. GitHub Pages and the preview site both serve **`docs/` on `main`**. The booking form prepares a WhatsApp message and does not store requests on a server. There is one site tree to edit.
 
@@ -20,6 +20,8 @@ Use this HTTP preview instead of double-clicking `index.html`; browsers restrict
 
 Run `npm run check` for content, translation, link and syntax validation, and `npm test` for content-loading and preview-server regression tests. These commands use only Node's built-in modules.
 
+GitHub Actions runs both commands on pushes to `main` and on pull requests. Check the **Validate website** result after editing content on GitHub. GitHub Pages publishes separately from this check, so fix a failed check before sharing the updated page.
+
 ## Structure
 
 | File | Responsibility |
@@ -30,6 +32,7 @@ Run `npm run check` for content, translation, link and syntax validation, and `n
 | `docs/script.js` | Package cards, referral verification, booking review and WhatsApp handoff |
 | `docs/editorial.js` | About page, article index and safe Markdown rendering |
 | `docs/styles.css` / `index.css` / `theme.css` / `editorial.css` | Base styles, home-page foundations, visual theme and editorial styles, in that order |
+| `docs/peacock-feather-emblem.webp` | Small transparent header image; the original PNG remains for favicons |
 | `scripts/dev.mjs` | Local server and live updates; never deployed with `docs/` |
 
 The application uses native JavaScript modules with explicit imports. Prices, package descriptions and payment details have one source in `content/`; there is no duplicate package catalog or embedded translation dictionary in JavaScript. Google Fonts is the only external styling service, with system-font fallbacks.
@@ -59,3 +62,4 @@ Clone `https://github.com/DeshanBasura/deshanbasura-website.git` once. Then edit
 ## Referral invitations
 
 Referral links are shared privately, not listed here. Only SHA-256 digests of issued codes live in `docs/script.js`. The discount is applied after a valid `?ref=` code is verified. GitHub Pages has no private redemption database, so links can be reused or forwarded; it cannot enforce one use per person.
+
