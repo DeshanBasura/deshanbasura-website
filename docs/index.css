@@ -1,10 +1,11 @@
 /* Hero: the chart and the consultation statement */
-.hero{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:center;gap:40px 80px;padding:56px var(--inline) 64px;background:radial-gradient(circle at calc(var(--inline) + 220px) 48%,#f3c98a8c 0,#f3c98a33 230px,transparent 420px),radial-gradient(ellipse 60% 70% at 100% 0,#e9b9a05c,transparent 70%),linear-gradient(180deg,#f8eedc,var(--parchment))}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:center;gap:40px 80px;padding:56px var(--inline) 64px;background:radial-gradient(circle at calc(var(--inline) + 220px) 48%,#f3c98a8c 0,#f3c98a33 230px,transparent 420px),radial-gradient(ellipse 60% 70% at 100% 0,#e9b9a05c,transparent 70%),linear-gradient(180deg,#f8eedc,var(--parchment))}
+.hero::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:calc(var(--inline) + 600px);background:url("lotus-parchment.webp") left 85%/cover no-repeat;opacity:.62;-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 100%);mask-image:linear-gradient(90deg,#000 40%,transparent 100%);pointer-events:none}
 .rasi-art{margin:0}
 .rasi-art svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 14px 26px #7a3f1a2e)}
 .lotus-ring{transform-box:fill-box;transform-origin:center}
 .lotus path{stroke:#8f4a2a}
-.rasi-art figcaption{max-width:380px;margin:14px auto 0;color:var(--muted);font:italic 500 16px/1.45 var(--serif);text-align:center}
+.rasi-art figcaption{width:fit-content;max-width:400px;margin:14px auto 0;padding:6px 14px;border-radius:6px;background:#f9f0e0e0;box-shadow:0 4px 14px #7a3f1a1a;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:var(--muted);font:italic 500 16px/1.45 var(--serif);text-align:center}
 .chart-number,.chart-sign,.chart-title{text-anchor:middle;fill:#3c1e12}
 .chart-number{fill:#8a5a34;font:600 9px var(--sans);letter-spacing:.12em}
 .chart-sign{font:600 18px var(--serif)}
@@ -45,7 +46,7 @@
 .section-heading p{margin:10px 0 0;color:var(--ink-soft)}
 
 /* How a reading works */
-.approach{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 80px;align-items:start;border-top:0;background:radial-gradient(ellipse 50% 80% at 0 0,#8a2a3366,transparent 70%),radial-gradient(ellipse 45% 70% at 100% 100%,#a8782f33,transparent 70%),linear-gradient(160deg,#4a141b,#2e0c12);color:#ead6ae}
+.approach{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 80px;align-items:start;border-top:0;background:radial-gradient(ellipse 50% 80% at 0 0,#8a2a3366,transparent 70%),radial-gradient(ellipse 45% 70% at 100% 100%,#a8782f33,transparent 70%),linear-gradient(90deg,#330d13f2 0,#330d13cc 42%,#330d13a6 100%),url("moonlit-background.webp") center 75%/cover no-repeat,#2e0c12;color:#ead6ae}
 .approach::before{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(circle,#f2d69c 1px,transparent 1.5px),radial-gradient(circle,#f2d69caa .7px,transparent 1.2px);background-size:190px 170px,110px 130px;background-position:30px 40px,80px 15px;opacity:.5}
 @media(prefers-reduced-motion:no-preference){.approach::before{animation:twinkle 6s ease-in-out infinite alternate}}
 @keyframes twinkle{from{opacity:.2}to{opacity:.6}}
@@ -156,6 +157,7 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px var(--paper) inset;-webki
 .attachments-card li::marker{color:var(--burgundy);font-weight:600}
 
 @media(max-width:960px){
+  .hero::before{width:calc(var(--inline) + 420px)}
   .hero{grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:32px 48px}
   .approach{grid-template-columns:1fr}
   .package-body{grid-template-columns:88px minmax(0,1fr) auto;gap:8px 28px}
@@ -168,6 +170,8 @@ input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px var(--paper) inset;-webki
   .review-finishing{margin-top:28px}
 }
 @media(max-width:760px){
+  .hero::before{right:0;bottom:auto;width:auto;height:min(450px,100%);background-position:left 62%;opacity:.48;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,transparent 100%)}
+  .approach{background:linear-gradient(180deg,#330d13c7,#330d13e6 45%,#330d13b8),url("moonlit-background.webp") 18% 100%/cover no-repeat,#2e0c12}
   .hero{grid-template-columns:1fr;gap:28px;padding:24px 20px 44px;background:radial-gradient(circle at 50% 170px,#f3c98a8c 0,#f3c98a33 150px,transparent 280px),radial-gradient(ellipse 80% 40% at 100% 100%,#e9b9a04d,transparent 70%),linear-gradient(180deg,#f8eedc,var(--parchment))}
   .rasi-art{width:min(100%,290px);margin:0 auto}
   .rasi-art figcaption{margin-top:10px;font-size:14.5px}
