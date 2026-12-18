@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600&family=Noto+Serif+Sinhala:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261218b">
-  <link rel="stylesheet" href="index.css?v=20261218b">
-  <link rel="stylesheet" href="theme.css?v=20261218b">
+  <link rel="stylesheet" href="styles.css?v=20261218c">
+  <link rel="stylesheet" href="index.css?v=20261218c">
+  <link rel="stylesheet" href="theme.css?v=20261218c">
 </head>
 <body data-page="home">
   <noscript><p class="content-status">Enable JavaScript to load current prices and request a consultation.</p></noscript>
@@ -33,36 +33,42 @@
             <defs>
               <pattern id="chart-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#986a3e" opacity=".14"/></pattern>
               <g id="corner-vine" fill="none" stroke="#9a582a" stroke-width="1.5" stroke-linecap="round"><path d="M30 64V37q0-7 7-7h27M30 49q-8-3-9-12 9 1 12 10M44 30q3-9 12-9-1 9-10 12M35 35q11 0 15 15-15-4-15-15Z"/><path d="M23 57q9-1 13-10M56 23q-1 9-10 13" stroke-width=".8"/></g>
+              <radialGradient id="moon-glow"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset="1" stop-color="#f2d69c" stop-opacity="0"/></radialGradient>
+              <radialGradient id="sun-glow"><stop offset="0" stop-color="#f6b25a" stop-opacity=".9"/><stop offset="1" stop-color="#d9822b" stop-opacity="0"/></radialGradient>
             </defs>
             <rect x="12" y="12" width="376" height="376" rx="1" fill="none" stroke="#b18b58" stroke-width=".65"/>
             <rect x="19" y="19" width="362" height="362" fill="none" stroke="#b18b58" stroke-width=".5" stroke-dasharray="1 3"/>
-            <rect x="32" y="32" width="336" height="336" fill="#f7ecd6" fill-opacity=".9" stroke="#966b40" stroke-width="1.2"/>
+            <rect x="32" y="32" width="336" height="336" fill="#f7ecd6" fill-opacity=".9" stroke="#966b40" stroke-width="1.2" class="chart-draw" pathLength="1"/>
             <use href="#corner-vine"/><use href="#corner-vine" transform="translate(400 0) scale(-1 1)"/><use href="#corner-vine" transform="translate(400 400) rotate(180)"/><use href="#corner-vine" transform="translate(0 400) scale(1 -1)"/>
             <rect x="116" y="116" width="168" height="168" fill="url(#chart-dots)"/>
             <g fill="none" stroke="#a57b4b" stroke-width=".85">
-              <path d="M116 32V368 M284 32V368 M32 116H368 M32 284H368 M200 32V116 M200 284V368 M32 200H116 M284 200H368"/>
+              <path class="chart-draw" pathLength="1" d="M116 32V368 M284 32V368 M32 116H368 M32 284H368 M200 32V116 M200 284V368 M32 200H116 M284 200H368"/>
               <path d="M12 27V12H27 M373 12H388V27 M388 373V388H373 M27 388H12V373" stroke-width="2"/>
               <path d="M200 5l5 7-5 7-5-7z M200 381l5 7-5 7-5-7z M5 200l7-5 7 5-7 5z M381 200l7-5 7 5-7 5z" fill="#ac8250"/>
             </g>
-            <g transform="translate(32 32)"><text x="42" y="28" class="chart-number">12</text><text x="42" y="51" class="chart-sign" data-i18n="mina">Mīna</text></g>
-            <g transform="translate(116 32)"><text x="42" y="28" class="chart-number">01</text><text x="42" y="51" class="chart-sign" data-i18n="mesa">Meṣa</text></g>
-            <g transform="translate(200 32)"><text x="42" y="28" class="chart-number">02</text><text x="42" y="51" class="chart-sign" data-i18n="vrsabha">Vṛṣabha</text></g>
-            <g transform="translate(284 32)"><text x="42" y="28" class="chart-number">03</text><text x="42" y="51" class="chart-sign" data-i18n="mithuna">Mithuna</text></g>
-            <g transform="translate(284 116)"><text x="42" y="28" class="chart-number">04</text><text x="42" y="51" class="chart-sign" data-i18n="karkata">Karkaṭa</text></g>
-            <g transform="translate(284 200)"><text x="42" y="28" class="chart-number">05</text><text x="42" y="51" class="chart-sign" data-i18n="simha">Siṃha</text></g>
-            <g transform="translate(284 284)"><text x="42" y="28" class="chart-number">06</text><text x="42" y="51" class="chart-sign" data-i18n="kanya">Kanyā</text></g>
-            <g transform="translate(200 284)"><text x="42" y="28" class="chart-number">07</text><text x="42" y="51" class="chart-sign" data-i18n="tula">Tulā</text></g>
-            <g transform="translate(116 284)"><text x="42" y="28" class="chart-number">08</text><text x="42" y="51" class="chart-sign" data-i18n="vrscika">Vṛścika</text></g>
-            <g transform="translate(32 284)"><text x="42" y="28" class="chart-number">09</text><text x="42" y="51" class="chart-sign" data-i18n="dhanus">Dhanuṣ</text></g>
-            <g transform="translate(32 200)"><text x="42" y="28" class="chart-number">10</text><text x="42" y="51" class="chart-sign" data-i18n="makara">Makara</text></g>
-            <g transform="translate(32 116)"><text x="42" y="28" class="chart-number">11</text><text x="42" y="51" class="chart-sign" data-i18n="kumbha">Kumbha</text></g>
-            <g transform="translate(200 182)" fill="none" stroke="#98673e" stroke-width="1.1" stroke-linejoin="round">
-              <circle r="40" stroke="#bd9b6a" stroke-dasharray="1 3"/>
+            <g class="house" style="--i:0" transform="translate(32 32)"><text x="42" y="28" class="chart-number">12</text><text x="42" y="51" class="chart-sign" data-i18n="mina">Mīna</text></g>
+            <g class="house" style="--i:1" transform="translate(116 32)"><text x="42" y="28" class="chart-number">01</text><text x="42" y="51" class="chart-sign" data-i18n="mesa">Meṣa</text></g>
+            <g class="house" style="--i:2" transform="translate(200 32)"><text x="42" y="28" class="chart-number">02</text><text x="42" y="51" class="chart-sign" data-i18n="vrsabha">Vṛṣabha</text></g>
+            <g class="house" style="--i:3" transform="translate(284 32)"><text x="42" y="28" class="chart-number">03</text><text x="42" y="51" class="chart-sign" data-i18n="mithuna">Mithuna</text></g>
+            <g class="house" style="--i:4" transform="translate(284 116)"><text x="42" y="28" class="chart-number">04</text><text x="42" y="51" class="chart-sign" data-i18n="karkata">Karkaṭa</text></g>
+            <g class="house" style="--i:5" transform="translate(284 200)"><text x="42" y="28" class="chart-number">05</text><text x="42" y="51" class="chart-sign" data-i18n="simha">Siṃha</text></g>
+            <g class="house" style="--i:6" transform="translate(284 284)"><text x="42" y="28" class="chart-number">06</text><text x="42" y="51" class="chart-sign" data-i18n="kanya">Kanyā</text></g>
+            <g class="house" style="--i:7" transform="translate(200 284)"><text x="42" y="28" class="chart-number">07</text><text x="42" y="51" class="chart-sign" data-i18n="tula">Tulā</text></g>
+            <g class="house" style="--i:8" transform="translate(116 284)"><text x="42" y="28" class="chart-number">08</text><text x="42" y="51" class="chart-sign" data-i18n="vrscika">Vṛścika</text></g>
+            <g class="house" style="--i:9" transform="translate(32 284)"><text x="42" y="28" class="chart-number">09</text><text x="42" y="51" class="chart-sign" data-i18n="dhanus">Dhanuṣ</text></g>
+            <g class="house" style="--i:10" transform="translate(32 200)"><text x="42" y="28" class="chart-number">10</text><text x="42" y="51" class="chart-sign" data-i18n="makara">Makara</text></g>
+            <g class="house" style="--i:11" transform="translate(32 116)"><text x="42" y="28" class="chart-number">11</text><text x="42" y="51" class="chart-sign" data-i18n="kumbha">Kumbha</text></g>
+            <g class="lotus" transform="translate(200 182)" fill="none" stroke="#98673e" stroke-width="1.1" stroke-linejoin="round">
+              <circle class="lotus-ring" r="40" stroke="#bd9b6a" stroke-dasharray="1 3"/>
               <path d="M0-30C-14-16-14 1 0 19C14 1 14-16 0-30Z M0 19C-24 15-33-4-30-20C-12-17-3-3 0 19Z M0 19C24 15 33-4 30-20C12-17 3-3 0 19Z M0 19C-19 25-35 14-39 1C-22-3-7 4 0 19Z M0 19C19 25 35 14 39 1C22-3 7 4 0 19Z"/>
               <path d="M-19 29Q0 35 19 29"/>
             </g>
             <text x="200" y="245" class="chart-title" data-i18n="chartTitle">RĀŚI CAKRA</text>
             <path d="M180 255H220" stroke="#b18b58" stroke-width=".7"/>
+            <g class="grahas">
+              <g><circle r="12" fill="url(#sun-glow)"/><circle r="4.6" fill="#d9822b" stroke="#fff3d6" stroke-width=".8"/><animateMotion dur="240s" begin="-100s" repeatCount="indefinite" path="M25 25H375V375H25Z"/></g>
+              <g><circle r="10" fill="url(#moon-glow)"/><circle r="4" fill="#fbf1d8" stroke="#a8782f" stroke-width=".8"/><animateMotion dur="60s" repeatCount="indefinite" path="M25 25H375V375H25Z"/></g>
+            </g>
           </svg>
           <figcaption data-i18n="chartCaption">The twelve signs of the Rāśi chart. Your chart takes shape when the planets at your birth are placed in them.</figcaption>
         </figure>
@@ -76,26 +82,26 @@
       </section>
 
       <section id="approach" class="approach" aria-labelledby="approach-title">
-        <div class="approach-head">
+        <div class="approach-head" data-reveal>
           <h2 id="approach-title" data-i18n="approachTitle">The chart is read for your questions.</h2>
           <p data-i18n="approachBody">Before we meet, I prepare your chart from the birth date, time and place you send. During the session I explain what I see and why, so you can follow the reasoning and ask about it.</p>
         </div>
         <ul class="topic-list" aria-label="What people usually ask about" data-i18n-aria-label="topicsLabel">
-          <li><h3 data-i18n="topicRelationships">Marriage and relationships</h3><p data-i18n="topicRelationshipsBody">Porondam, the timing of marriage, and strain in a partnership.</p></li>
-          <li><h3 data-i18n="topicCareer">Work and money</h3><p data-i18n="topicCareerBody">Career direction, income, and whether now is the time to make a move.</p></li>
-          <li><h3 data-i18n="topicFamily">Children and family</h3><p data-i18n="topicFamilyBody">Questions about children, and Nāmakaraṇa letters for a newborn’s name.</p></li>
-          <li><h3 data-i18n="topicTiming">Timing</h3><p data-i18n="topicTimingBody">The daśā you are in, the one ahead, and the transits that mark the change.</p></li>
+          <li data-reveal style="--d:0"><h3 data-i18n="topicRelationships">Marriage and relationships</h3><p data-i18n="topicRelationshipsBody">Porondam, the timing of marriage, and strain in a partnership.</p></li>
+          <li data-reveal style="--d:1"><h3 data-i18n="topicCareer">Work and money</h3><p data-i18n="topicCareerBody">Career direction, income, and whether now is the time to make a move.</p></li>
+          <li data-reveal style="--d:2"><h3 data-i18n="topicFamily">Children and family</h3><p data-i18n="topicFamilyBody">Questions about children, and Nāmakaraṇa letters for a newborn’s name.</p></li>
+          <li data-reveal style="--d:3"><h3 data-i18n="topicTiming">Timing</h3><p data-i18n="topicTimingBody">The daśā you are in, the one ahead, and the transits that mark the change.</p></li>
         </ul>
       </section>
 
       <section id="packages" class="packages" aria-labelledby="packages-title">
-        <div class="section-heading">
+        <div class="section-heading" data-reveal>
           <h2 id="packages-title" data-i18n="packagesTitle">Choose a session</h2>
           <p data-i18n="packagesIntro">A single question fits in 30 minutes. A full reading of the chart needs 90.</p>
         </div>
         <div id="referral-banner" class="referral-banner" hidden role="status"><strong data-i18n="referralWelcome">Referral link recognised.</strong> <span data-referral-benefit></span></div>
         <div class="package-grid">
-          <label class="package-card">
+          <label class="package-card" data-reveal style="--d:0">
             <input type="radio" name="package" value="30" form="booking-form" required>
             <span class="package-body">
               <span class="package-duration"><strong>30</strong> <span data-i18n="minutes">minutes</span></span>
@@ -103,7 +109,7 @@
               <span class="package-side"><span class="package-price"></span><span class="package-select" data-i18n="chooseSession">Choose</span></span>
             </span>
           </label>
-          <label class="package-card">
+          <label class="package-card" data-reveal style="--d:1">
             <input type="radio" name="package" value="60" form="booking-form" required>
             <span class="package-body">
               <span class="package-duration"><strong>60</strong> <span data-i18n="minutes">minutes</span></span>
@@ -111,7 +117,7 @@
               <span class="package-side"><span class="package-price"></span><span class="package-select" data-i18n="chooseSession">Choose</span></span>
             </span>
           </label>
-          <label class="package-card">
+          <label class="package-card" data-reveal style="--d:2">
             <input type="radio" name="package" value="90" form="booking-form" required>
             <span class="package-body">
               <span class="package-duration"><strong>90</strong> <span data-i18n="minutes">minutes</span></span>
@@ -125,11 +131,11 @@
 
       <section id="request" class="form-panel" aria-label="Request a consultation" data-i18n-aria-label="formHeading">
         <form id="booking-form">
-          <div class="section-heading">
+          <div class="section-heading" data-reveal>
             <h2 data-i18n="formHeading">Request a consultation</h2>
             <p data-i18n="formIntro">Give the details as they appear on your birth certificate. The time of birth matters most; if you are unsure of it, say so with your questions.</p>
           </div>
-          <div class="intake-grid">
+          <div class="intake-grid" data-reveal>
             <div class="intake-fields">
               <div class="field-row">
                 <label><span class="label-text" data-i18n="fullName">Full name</span><input name="name" autocomplete="name" required placeholder="Your full name" data-i18n-placeholder="namePlaceholder"></label>

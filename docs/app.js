@@ -10,6 +10,20 @@ status.hidden = true;
 document.querySelector('main').before(status);
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (calmMotion.matches || !('IntersectionObserver' in window)) {
+  document.querySelectorAll('svg').forEach(svg => svg.pauseAnimations?.());
+} else {
+  // Content stays visible without JavaScript; only this class hides it until scrolled into view.
+  document.documentElement.classList.add('motion');
+  const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('is-visible');
+    reveal.unobserve(entry.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(element => reveal.observe(element));
+}
+
 let page;
 let pending = false;
 let queued = false;
