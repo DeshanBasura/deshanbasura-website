@@ -3,7 +3,7 @@ import { readFile, readdir, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { validateCopy, validatePackages, validateDetails } from '../docs/content.js';
+import { validateCopy, validatePackages, validateDetails, validateReviews, validateFaq } from '../docs/content.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const docs = resolve(root, 'docs');
@@ -13,13 +13,15 @@ const si = validateCopy(await json('content/site.si.json'), 'Sinhala');
 assert.deepEqual(Object.keys(en).sort(), Object.keys(si).sort(), 'Both languages must contain the same keys.');
 validatePackages(await json('content/packages.json'));
 validateDetails(await json('content/details.json'));
+validateReviews(await json('content/reviews.json'));
+validateFaq(await json('content/faq.json'));
 
 for (const file of await readdir(docs)) {
   if (!file.endsWith('.html')) continue;
   const html = await readFile(resolve(docs, file), 'utf8');
   assert.ok(html.includes('සිංහල'), `${file}: Sinhala switch text was damaged during publishing.`);
   assert.doesNotMatch(html, /\uFFFD|[\x00-\x08\x0B\x0C\x0E-\x1F]/, `${file}: HTML contains replacement or control characters.`);
-  for (const match of html.matchAll(/data-i18n(?:-placeholder|-aria-label|-content)?="([^"]+)"/g)) {
+  for (const match of html.matchAll(/data-i18n(?:-placeholder|-aria-label|-content|-alt)?="([^"]+)"/g)) {
     assert.ok(match[1] in en, `${file}: missing translation ${match[1]}`);
   }
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {

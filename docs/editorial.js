@@ -1,7 +1,8 @@
-import { content, fresh } from './content.js';
+import { content, fresh, validateFaq } from './content.js';
 import { currentLanguage } from './language.js';
 const pageKind = document.body.dataset.page;
 let entries = [];
+let questions = [];
 let renderVersion = 0;
 const markdownRequests = new Map();
 
@@ -95,6 +96,48 @@ async function renderPage() {
     }
     return;
   }
+  if (pageKind === 'faq') {
+    document.title = `${strings.faqHeading} · Deshan Bhasura`;
+    const list = document.getElementById('faq-list');
+    const open = new Set([...list.querySelectorAll('details[open]')].map(item => item.dataset.index));
+    list.setAttribute('aria-busy', 'false');
+    list.replaceChildren(...questions.map((item, i) => {
+      const entry = item[lang];
+      const details = document.createElement('details');
+      details.className = 'faq-item';
+      details.dataset.index = i;
+      details.style.setProperty('--i', i);
+      details.open = open.has(String(i));
+      const summary = document.createElement('summary');
+      const number = document.createElement('span');
+      number.className = 'faq-number';
+      number.textContent = String(i + 1).padStart(2, '0');
+      const question = document.createElement('span');
+      question.className = 'faq-question';
+      question.textContent = entry.q;
+      summary.append(number, question);
+      const answer = document.createElement('div');
+      answer.className = 'faq-answer';
+      const text = document.createElement('p');
+      text.textContent = entry.a;
+      answer.append(text);
+      details.append(summary, answer);
+      return details;
+    }));
+    let data = document.getElementById('faq-data');
+    if (!data) {
+      data = document.createElement('script');
+      data.type = 'application/ld+json';
+      data.id = 'faq-data';
+      document.head.append(data);
+    }
+    data.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: questions.map(item => ({ '@type': 'Question', name: item[lang].q, acceptedAnswer: { '@type': 'Answer', text: item[lang].a } }))
+    });
+    return;
+  }
   const container = document.getElementById('markdown-content');
   if (pageKind === 'about') {
     document.title = `${strings.aboutHeading} · Deshan Bhasura`;
@@ -121,6 +164,10 @@ async function renderPage() {
 document.addEventListener('languagechange', () => { renderPage().catch(console.error); });
 export async function refreshContent() {
   markdownRequests.clear();
+  if (pageKind === 'faq') {
+    questions = validateFaq(await (await fresh('content/faq.json')).json());
+    return;
+  }
   if (pageKind === 'about') {
     await Promise.all(['en', 'si'].map(lang => markdownFor(`content/about.${lang}.md`)));
     return;

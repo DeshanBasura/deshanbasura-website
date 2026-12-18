@@ -40,6 +40,28 @@ export function validateDetails(value) {
   return value;
 }
 
+const filled = value => typeof value === 'string' && value.trim() !== '';
+
+export function validateReviews(value) {
+  const bilingual = field => ['en', 'si'].every(lang => filled(field?.[lang]));
+  if (!Array.isArray(value?.reviews) || value.reviews.some(review =>
+      !bilingual(review?.name) || !bilingual(review?.text) ||
+      (review.place !== undefined && !bilingual(review.place)) ||
+      (review.session !== undefined && !['30', '60', '90'].includes(review.session)) ||
+      (review.sample !== undefined && typeof review.sample !== 'boolean'))) {
+    throw new Error('Check the reviews in content/reviews.json.');
+  }
+  return value.reviews;
+}
+
+export function validateFaq(value) {
+  if (!Array.isArray(value?.questions) || !value.questions.length || value.questions.some(item =>
+      ['en', 'si'].some(lang => !filled(item?.[lang]?.q) || !filled(item?.[lang]?.a)))) {
+    throw new Error('Check the questions in content/faq.json.');
+  }
+  return value.questions;
+}
+
 export async function loadContent(booking) {
   const paths = ['content/site.en.json', 'content/site.si.json'];
   if (booking) paths.push('content/packages.json', 'content/details.json');

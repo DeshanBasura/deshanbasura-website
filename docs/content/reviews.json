@@ -1,0 +1,44 @@
+{
+  "reviews": [
+    {
+      "sample": true,
+      "session": "60",
+      "name": { "en": "Nadeesha", "si": "නදීෂා" },
+      "place": { "en": "Colombo", "si": "කොළඹ" },
+      "text": {
+        "en": "He took the time to explain why each period in my chart mattered, instead of just giving answers. I left with a much calmer sense of what to focus on this year.",
+        "si": "එක් එක් දශා කාලය වැදගත් වන්නේ ඇයිදැයි ඔහු ඉවසීමෙන් පැහැදිලි කළා. මේ වසරේ අවධානය යොමු කළ යුත්තේ කුමකටදැයි සන්සුන්ව තේරුම් ගෙන මම ආපසු ගියා."
+      }
+    },
+    {
+      "sample": true,
+      "session": "30",
+      "name": { "en": "Kasun and Dilini", "si": "කසුන් සහ දිලිනි" },
+      "place": { "en": "Kandy", "si": "මහනුවර" },
+      "text": {
+        "en": "We came for porondam before our engagement. Everything was explained clearly and kindly, including the points that needed care.",
+        "si": "විවාහ ගිවිසුමට පෙර අපි පොරොන්දම් බලන්න ආවා. සැලකිලිමත් විය යුතු කරුණු ද ඇතුළුව, සියල්ල පැහැදිලිව හා කාරුණිකව කියා දුන්නා."
+      }
+    },
+    {
+      "sample": true,
+      "session": "90",
+      "name": { "en": "Ruwan", "si": "රුවන්" },
+      "place": { "en": "Melbourne, on Zoom", "si": "මෙල්බර්න්, Zoom හරහා" },
+      "text": {
+        "en": "The full reading was unhurried. He confirmed my birth time first, then went through work and family with patience. On Zoom it still felt like a personal conversation.",
+        "si": "සම්පූර්ණ කියවීම කිසිසේත් ඉක්මන් කළේ නැහැ. මුලින්ම උපන් වේලාව තහවුරු කරගෙන, රැකියාව සහ පවුල ගැන ඉවසීමෙන් කතා කළා. Zoom හරහා වුණත් පෞද්ගලික සංවාදයක් ලෙසම දැනුණා."
+      }
+    },
+    {
+      "sample": true,
+      "session": "30",
+      "name": { "en": "Thilini", "si": "තිළිනි" },
+      "place": { "en": "Galle", "si": "ගාල්ල" },
+      "text": {
+        "en": "We asked for letters for our daughter’s name. He explained the reasoning behind each one, so we could choose with confidence.",
+        "si": "අපේ දියණියගේ නමට සුදුසු අකුරු ගැන විමසුවා. එක් එක් අකුර සඳහා හේතු පැහැදිලි කළ නිසා විශ්වාසයෙන් නම තෝරාගන්න හැකි වුණා."
+      }
+    }
+  ]
+}
