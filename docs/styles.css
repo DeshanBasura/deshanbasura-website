@@ -83,10 +83,11 @@ h1,h2,h3{text-wrap:balance}
   .identity-copy>span{font-size:19px}
   .identity small{font-size:11px}
   .language-switch{order:1}
-  .site-nav{order:2;width:100%;gap:22px;padding:4px 0 2px;border-top:1px solid #e8cd961f}
+  .site-nav{order:2;width:100%;justify-content:center;gap:26px;padding:4px 0 2px;border-top:1px solid #e8cd961f}
   .site-footer{grid-template-columns:1fr;justify-items:start;padding:24px 20px 28px}
   .site-footer>:last-child{justify-self:start}
   .site-nav a{padding:10px 0}
+  .site-nav a::after{transform-origin:center}
   .language-switch button{min-height:36px}
 }
 @media(max-width:360px){.identity-mark{display:none}.language-switch button{padding:4px 9px}}
