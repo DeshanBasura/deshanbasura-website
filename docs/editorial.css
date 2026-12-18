@@ -71,10 +71,9 @@
 .faq-more .editorial-cta{margin-top:0}
 
 
-/* About: the portrait melts into the page instead of sitting in a frame */
-[data-page="about"] .editorial-inner::before{display:none}
-.editorial-inner>.about-portrait{position:absolute;z-index:-1;top:12px;right:max(0px,calc(var(--inline) - 120px));width:min(42%,560px);max-width:none;aspect-ratio:4/5;margin:0;pointer-events:none}
-.about-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.38) saturate(.72) contrast(.97) brightness(1.05);mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side at 50% 44%,#000 32%,#000b 52%,#0005 74%,transparent 96%);mask-image:radial-gradient(closest-side at 50% 44%,#000 32%,#000b 52%,#0005 74%,transparent 96%)}
+/* About: a gold-bordered portrait over the temple painting */
+.editorial-inner>.about-portrait{position:absolute;top:52px;right:var(--inline);width:clamp(220px,24vw,320px);max-width:none;margin:0;padding:5px;background:linear-gradient(135deg,#f7e3b8,var(--gold-bright) 35%,#9c6a24 65%,#f2d69c);box-shadow:0 18px 40px #4a141b40}
+.about-portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 @media(prefers-reduced-motion:no-preference){.editorial-inner>.about-portrait{animation:fade 1.6s .2s ease both}}
 .editorial-loading{height:90px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .editorial-loading::before,.editorial-loading::after{content:"";display:block;height:10px;border-radius:2px;background:linear-gradient(90deg,#a8782f1f,#a8782f3d,#a8782f1f);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
@@ -85,7 +84,7 @@
 
 @media(max-width:960px){
   .editorial-inner::before{width:46%;opacity:.3}
-  .editorial-inner>.about-portrait{position:relative;z-index:0;top:auto;right:auto;width:min(320px,82%);margin:-20px auto 0}
+  .editorial-inner>.about-portrait{position:relative;top:auto;right:auto;width:min(260px,70%);margin:0 auto 32px}
 }
 @media(max-width:760px){
   .editorial-inner::before{top:auto;left:0;width:auto;height:320px;background-position:left 90%;opacity:.28;-webkit-mask-image:linear-gradient(0deg,#000 30%,transparent 100%);mask-image:linear-gradient(0deg,#000 30%,transparent 100%)}
