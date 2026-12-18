@@ -72,8 +72,11 @@
 
 
 /* About: a gold-bordered portrait over the temple painting */
-.editorial-inner>.about-portrait{position:absolute;top:52px;right:var(--inline);width:clamp(220px,24vw,320px);max-width:none;margin:0;padding:5px;background:linear-gradient(135deg,#f7e3b8,var(--gold-bright) 35%,#9c6a24 65%,#f2d69c);box-shadow:0 18px 40px #4a141b40}
-.about-portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.editorial-inner>.about-portrait{position:absolute;top:52px;right:var(--inline);width:clamp(220px,24vw,320px);max-width:none;margin:0;text-align:center}
+.about-portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;padding:5px;background:linear-gradient(135deg,#f7e3b8,var(--gold-bright) 35%,#9c6a24 65%,#f2d69c);box-shadow:0 18px 40px #4a141b40}
+.about-portrait figcaption{display:flex;flex-direction:column;gap:2px;margin-top:16px;padding:10px 14px;border-radius:6px;background:#fbf6ecd9;box-shadow:0 4px 14px #7a3f1a1a}
+.about-portrait figcaption strong{color:var(--burgundy);font:600 20px/1.25 var(--serif)}
+.about-portrait figcaption span{color:var(--muted);font:500 13.5px/1.4 var(--sans);letter-spacing:.02em}
 @media(prefers-reduced-motion:no-preference){.editorial-inner>.about-portrait{animation:fade 1.6s .2s ease both}}
 .editorial-loading{height:90px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
 .editorial-loading::before,.editorial-loading::after{content:"";display:block;height:10px;border-radius:2px;background:linear-gradient(90deg,#a8782f1f,#a8782f3d,#a8782f1f);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
