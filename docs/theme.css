@@ -33,7 +33,6 @@
 .is-sinhala .prose blockquote{font-style:normal;font-size:18px;line-height:1.75}
 .is-sinhala[data-page="article"] .prose>p:first-of-type::first-letter{float:none;margin:0;font:inherit;color:inherit}
 .is-sinhala .article-card h2{font-size:clamp(20px,2vw,25px);line-height:1.55}
-.is-sinhala .about-portrait figcaption{font-style:normal;font-size:17px}
 .is-sinhala .faq-question{font-size:clamp(17px,1.7vw,20px);line-height:1.6}
 .is-sinhala .faq-answer p,.is-sinhala .faq-more p{line-height:1.95}
 
