@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600&family=Noto+Serif+Sinhala:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219b">
-  <link rel="stylesheet" href="index.css?v=20261219b">
-  <link rel="stylesheet" href="theme.css?v=20261219b">
+  <link rel="stylesheet" href="styles.css?v=20261219c">
+  <link rel="stylesheet" href="index.css?v=20261219c">
+  <link rel="stylesheet" href="theme.css?v=20261219c">
 </head>
 <body data-page="home">
   <noscript><p class="content-status">Enable JavaScript to load current prices and request a consultation.</p></noscript>
@@ -114,8 +114,9 @@
       <section id="packages" class="packages" aria-labelledby="packages-title">
         <div class="packages-head">
           <div class="section-heading" data-reveal>
-            <h2 id="packages-title" data-i18n="packagesTitle">Choose a session</h2>
-            <p data-i18n="packagesIntro">A single question fits in 30 minutes. A full reading of the chart needs 90.</p>
+            <p class="eyebrow" data-i18n="navSessions">Sessions</p>
+            <h2 id="packages-title" data-i18n="packagesTitle">Choose the session that fits your question</h2>
+            <p data-i18n="packagesIntro">Not sure which one? 60 minutes gives you time for a few questions without rushing.</p>
           </div>
           <p class="packages-note" data-reveal data-i18n="packagesNote">Prices are in Sri Lankan rupees, paid by bank transfer. Sessions are on Zoom or in person.</p>
         </div>
@@ -126,15 +127,15 @@
             <span class="package-body">
               <span class="package-duration"><svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle class="dial-track" cx="32" cy="32" r="29"/><circle class="dial-fill" cx="32" cy="32" r="29" pathLength="90" style="--m:30"/></svg><strong>30</strong> <span data-i18n="minutes">minutes</span></span>
               <span class="package-main"><span class="package-description"></span><span class="package-features"></span></span>
-              <span class="package-side"><span class="package-price"></span><span class="package-select" data-i18n="chooseSession">Choose</span></span>
+              <span class="package-side"><span class="package-price"></span><span class="package-select" data-i18n="chooseSession">Choose this session</span></span>
             </span>
           </label>
-          <label class="package-card" data-reveal style="--d:1">
+          <label class="package-card is-recommended" data-reveal style="--d:1">
             <input type="radio" name="package" value="60" form="booking-form" required>
             <span class="package-body">
               <span class="package-duration"><svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle class="dial-track" cx="32" cy="32" r="29"/><circle class="dial-fill" cx="32" cy="32" r="29" pathLength="90" style="--m:60"/></svg><strong>60</strong> <span data-i18n="minutes">minutes</span></span>
               <span class="package-main"><span class="package-tag is-popular" data-i18n="packagePopular">Most popular</span><span class="package-description"></span><span class="package-features"></span></span>
-              <span class="package-side"><span class="package-price"></span><span class="package-select" data-i18n="chooseSession">Choose</span></span>
+              <span class="package-side"><span class="package-price"></span><span class="package-select" data-i18n="chooseSession">Choose this session</span></span>
             </span>
           </label>
           <label class="package-card" data-reveal style="--d:2">
@@ -142,7 +143,7 @@
             <span class="package-body package-featured">
               <span class="package-duration"><svg class="dial" viewBox="0 0 64 64" aria-hidden="true"><circle class="dial-track" cx="32" cy="32" r="29"/><circle class="dial-fill" cx="32" cy="32" r="29" pathLength="90" style="--m:90"/></svg><strong>90</strong> <span data-i18n="minutes">minutes</span></span>
               <span class="package-main"><span class="package-tag" data-i18n="packageFeatured">Most complete</span><span class="package-description"></span><span class="package-features"></span></span>
-              <span class="package-side"><span class="package-price"><span class="standard-price"></span><span class="referral-price" hidden></span></span><span class="package-select" data-i18n="chooseSession">Choose</span></span>
+              <span class="package-side"><span class="package-price"><span class="standard-price"></span><span class="referral-price" hidden></span></span><span class="package-select" data-i18n="chooseSession">Choose this session</span></span>
             </span>
           </label>
         </div>
