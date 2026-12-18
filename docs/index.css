@@ -1,5 +1,5 @@
 /* Hero */
-.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:48px 64px;min-height:min(780px,calc(100vh - 110px));padding:80px var(--gutter) 84px;background:linear-gradient(90deg,#f7ecd700 0%,#f7ecd714 38%,#f7ecd7b8 62%,#f7ecd7ec 100%),url("lotus-parchment.webp") center 55%/cover no-repeat}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:48px 64px;min-height:calc(100vh - 114px);min-height:calc(100svh - 114px);padding:80px var(--gutter) 84px;background:linear-gradient(90deg,#f7ecd700 0%,#f7ecd714 38%,#f7ecd7b8 62%,#f7ecd7ec 100%),url("lotus-parchment.webp") center 55%/cover no-repeat}
 .hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:120px;background:linear-gradient(180deg,transparent,#2a0c1324)}
 .rasi-art{position:relative;isolation:isolate;justify-self:center;width:min(100%,420px);filter:drop-shadow(0 18px 30px #5b361c40)}
 .rasi-art::before{content:"";position:absolute;z-index:-1;inset:-14%;border-radius:50%;background:radial-gradient(circle,#fff7e4d9 0,#fff7e466 45%,transparent 70%)}
