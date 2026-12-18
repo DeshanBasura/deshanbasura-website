@@ -116,7 +116,6 @@
 .package-body{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;padding:34px 26px 26px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fffaf1,var(--paper));box-shadow:0 1px 0 #fff inset,0 14px 34px #7a3f1a1f;text-align:center;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
 .package-main,.package-side{display:contents}
 .package-tag{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);padding:4px 14px;border-radius:999px;background:linear-gradient(90deg,var(--gold-bright),#e7b56d);box-shadow:0 4px 12px #a8782f40;color:#3a0f16;font:600 12px/1.5 var(--sans);letter-spacing:.04em;white-space:nowrap}
-.package-tag.is-popular{background:linear-gradient(90deg,#f7e3b8,var(--gold-bright));color:var(--burgundy-deep)}
 .package-duration{order:1;position:relative;display:grid;justify-items:center;color:var(--muted);font-size:13px;line-height:1.2}
 .dial{width:88px;height:88px;transform:rotate(-90deg);overflow:visible}
 .dial-track{fill:#fbf3e4;stroke:#d8c09a80;stroke-width:2.5}
@@ -144,27 +143,6 @@
 .package-card input:checked+.package-body .package-select::before{content:"✓";animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(0)}}
 
-/* The recommended session reads first: deep burgundy, gold accents, set slightly forward */
-.package-card.is-recommended{z-index:1}
-.is-recommended .package-body{border-color:#d9a44199;background:radial-gradient(ellipse 90% 45% at 50% 0,#8a2a3399,transparent 70%),linear-gradient(170deg,#5a1820,var(--night) 85%);box-shadow:0 1px 0 #ffffff14 inset,0 24px 50px #4a141b59;color:#ead6ae}
-.is-recommended .dial-track{fill:#ffffff0d;stroke:#e8cd9640}
-.is-recommended .package-duration{color:#cfb07c}
-.is-recommended .package-duration strong{color:#f7e3b8}
-.is-recommended .package-description{color:#fbeed3}
-.is-recommended .package-price{color:var(--gold-light)}
-.is-recommended .package-features{border-image:linear-gradient(90deg,transparent,#e8cd9659,transparent) 1;color:#e3cba3}
-.is-recommended .package-features>span::before{background:#d9a44233;color:var(--gold-bright)}
-.is-recommended .package-select{border-color:transparent;background:linear-gradient(180deg,#f7e3b8,var(--gold-bright));color:var(--burgundy-deep);box-shadow:0 6px 18px #00000040}
-.package-card.is-recommended:hover .package-body{border-color:var(--gold-bright);box-shadow:0 1px 0 #ffffff14 inset,0 30px 60px #4a141b73}
-.package-card.is-recommended:hover .dial-fill{stroke:#f2c766}
-.package-card.is-recommended:hover .package-select{background:linear-gradient(180deg,#fff0cc,#e6b453);color:var(--burgundy-deep)}
-.is-recommended input:checked+.package-body{border-color:var(--gold-bright);box-shadow:0 0 0 2px var(--gold-bright),0 30px 60px #4a141b73}
-.is-recommended input:checked+.package-body .dial-fill{stroke:var(--gold-light)}
-.is-recommended input:checked+.package-body .package-select{background:linear-gradient(180deg,#f7e3b8,var(--gold-bright));color:var(--burgundy-deep)}
-@media(min-width:961px){
-  .is-recommended .package-body{transform:scale(1.04)}
-  .package-card.is-recommended:hover .package-body{transform:scale(1.04) translateY(-6px)}
-}
 .package-card.has-referral .standard-price{color:var(--muted);font-size:15px;font-weight:500;text-decoration:line-through}
 .package-card.has-referral .referral-price{color:var(--burgundy)}
 
