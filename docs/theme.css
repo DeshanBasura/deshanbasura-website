@@ -30,7 +30,7 @@
 .is-sinhala .prose h2{font-size:23px;line-height:1.55}
 .is-sinhala .prose h3{font-size:18.5px;line-height:1.55}
 .is-sinhala .prose blockquote{font-style:normal;font-size:18px;line-height:1.75}
-.is-sinhala .prose>p:first-of-type::first-letter{float:none;margin:0;font:inherit;color:inherit}
+.is-sinhala[data-page="article"] .prose>p:first-of-type::first-letter{float:none;margin:0;font:inherit;color:inherit}
 .is-sinhala .article-card h2{font-size:clamp(20px,2vw,25px);line-height:1.55}
 
 @media(max-width:760px){
