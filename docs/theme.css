@@ -12,7 +12,8 @@
 .is-sinhala .hero h1 em{font-style:normal}
 .is-sinhala .rasi-art figcaption{font-style:normal;font-size:14px;line-height:1.75}
 .is-sinhala .intro-caption{font-size:16.5px;line-height:1.9}
-.is-sinhala .approach h2,.is-sinhala .section-heading h2{font-size:clamp(24px,2.4vw,32px);line-height:1.5}
+.is-sinhala .approach h2,.is-sinhala .section-heading h2,.is-sinhala .reviews h2{font-size:clamp(24px,2.4vw,32px);line-height:1.5}
+.is-sinhala .review-slide blockquote p{font-style:normal;font-size:clamp(18px,1.9vw,22px);line-height:1.85}
 .is-sinhala .approach-head p,.is-sinhala .section-heading p{line-height:1.9}
 .is-sinhala .topic-list h3{font-size:17px;line-height:1.6}
 .is-sinhala .topic-list p{line-height:1.85}
@@ -39,6 +40,7 @@
 }
 @media(max-width:600px){
   .is-sinhala .hero h1{font-size:clamp(25px,7vw,32px)}
-  .is-sinhala .approach h2,.is-sinhala .section-heading h2{font-size:clamp(22px,6.2vw,28px)}
+  .is-sinhala .approach h2,.is-sinhala .section-heading h2,.is-sinhala .reviews h2{font-size:clamp(22px,6.2vw,28px)}
+  .is-sinhala .review-slide blockquote p{font-size:17.5px}
   .is-sinhala .editorial-inner h1{font-size:clamp(25px,7vw,30px)}
 }

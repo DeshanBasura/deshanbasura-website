@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600&family=Noto+Serif+Sinhala:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261219a">
-  <link rel="stylesheet" href="index.css?v=20261219a">
-  <link rel="stylesheet" href="theme.css?v=20261219a">
+  <link rel="stylesheet" href="styles.css?v=20261219b">
+  <link rel="stylesheet" href="index.css?v=20261219b">
+  <link rel="stylesheet" href="theme.css?v=20261219b">
 </head>
 <body data-page="home">
   <noscript><p class="content-status">Enable JavaScript to load current prices and request a consultation.</p></noscript>
@@ -92,6 +92,23 @@
           <li data-reveal style="--d:2"><h3 data-i18n="topicFamily">Children and family</h3><p data-i18n="topicFamilyBody">Questions about children, and Nāmakaraṇa letters for a newborn’s name.</p></li>
           <li data-reveal style="--d:3"><h3 data-i18n="topicTiming">Timing</h3><p data-i18n="topicTimingBody">The daśā you are in, the one ahead, and the transits that mark the change.</p></li>
         </ul>
+      </section>
+
+      <section id="reviews" class="reviews" aria-labelledby="reviews-title" hidden>
+        <div class="reviews-inner" data-reveal>
+          <p class="eyebrow" data-i18n="reviewsEyebrow">Kind words</p>
+          <h2 id="reviews-title" data-i18n="reviewsTitle">After a reading</h2>
+          <div class="review-carousel" role="region" aria-roledescription="carousel" aria-label="Client reviews" data-i18n-aria-label="reviewsLabel">
+            <div class="review-track"></div>
+            <div class="review-controls">
+              <button type="button" class="review-arrow" data-step="-1" aria-label="Previous review" data-i18n-aria-label="reviewsPrev"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+              <div class="review-dots"></div>
+              <button type="button" class="review-arrow" data-step="1" aria-label="Next review" data-i18n-aria-label="reviewsNext"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+              <button type="button" class="review-toggle" aria-label="Pause reviews"><svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8Z"/></svg></button>
+            </div>
+          </div>
+          <p class="review-preview-note" data-i18n="reviewsSampleNote" hidden>Preview only: these are sample reviews.</p>
+        </div>
       </section>
 
       <section id="packages" class="packages" aria-labelledby="packages-title">

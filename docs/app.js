@@ -38,6 +38,8 @@ async function refresh() {
       await loadContent(true);
       page ||= await import('./script.js');
       await page.refreshContent();
+      // Reviews are optional; a problem with them must not block booking.
+      import('./reviews.js').then(reviews => reviews.refreshReviews()).catch(error => console.error(error));
     } else {
       // Editorial copy and Markdown are independent; start both requests together.
       const copyRequest = loadContent(false);
