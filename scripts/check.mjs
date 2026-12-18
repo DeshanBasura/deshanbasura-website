@@ -3,7 +3,7 @@ import { readFile, readdir, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { validateCopy, validatePackages, validateDetails, validateReviews } from '../docs/content.js';
+import { validateCopy, validatePackages, validateDetails, validateReviews, validateFaq } from '../docs/content.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const docs = resolve(root, 'docs');
@@ -14,6 +14,7 @@ assert.deepEqual(Object.keys(en).sort(), Object.keys(si).sort(), 'Both languages
 validatePackages(await json('content/packages.json'));
 validateDetails(await json('content/details.json'));
 validateReviews(await json('content/reviews.json'));
+validateFaq(await json('content/faq.json'));
 
 for (const file of await readdir(docs)) {
   if (!file.endsWith('.html')) continue;

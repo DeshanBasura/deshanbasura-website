@@ -1,0 +1,104 @@
+{
+  "questions": [
+    {
+      "en": {
+        "q": "Which session should I choose?",
+        "a": "30 minutes suits one clear question, porondam (chart matching), letters for a baby’s name, or a Praśna chart for the moment you ask. 60 minutes gives room for several questions, such as marriage, family and your current daśās. 90 minutes is a full reading of your chart, including birth time rectification."
+      },
+      "si": {
+        "q": "මා තෝරාගත යුත්තේ කුමන උපදේශනයද?",
+        "a": "එක් පැහැදිලි ප්‍රශ්නයකට, පොරොන්දම් බැලීමට, බිළිඳාගේ නමට සුදුසු අකුරු සඳහා හෝ ඔබ විමසන මොහොතට ප්‍රශ්න කේන්දරයක් සඳහා විනාඩි 30 ප්‍රමාණවත්. විවාහය, පවුල සහ දැනට ගෙවෙන දශා වැනි ප්‍රශ්න කිහිපයකට විනාඩි 60 ගැළපේ. උපන් වේලාව නිවැරදි කිරීම ද ඇතුළුව සම්පූර්ණ කේන්දර කියවීමක් සඳහා විනාඩි 90 වේ."
+      }
+    },
+    {
+      "en": {
+        "q": "What details do I need to send?",
+        "a": "Your full name, date of birth, time of birth and place of birth, as they appear on your birth certificate, along with the questions you would like to discuss. The time of birth matters most."
+      },
+      "si": {
+        "q": "මා එවිය යුතු තොරතුරු මොනවාද?",
+        "a": "උප්පැන්න සහතිකයේ ඇති ආකාරයටම ඔබේ සම්පූර්ණ නම, උපන් දිනය, උපන් වේලාව සහ උපන් ස්ථානය, ඒ සමඟ ඔබ සාකච්ඡා කිරීමට කැමති ප්‍රශ්න. වඩාත්ම වැදගත් වන්නේ උපන් වේලාවයි."
+      }
+    },
+    {
+      "en": {
+        "q": "What if I don’t know my exact time of birth?",
+        "a": "Send the closest time you know and mention that it is uncertain with your questions. A general reading is still possible, but some details depend on the exact time. The 90-minute session includes birth time rectification."
+      },
+      "si": {
+        "q": "මගේ නිවැරදි උපන් වේලාව නොදන්නේ නම් කුමක් කළ යුතුද?",
+        "a": "ඔබ දන්නා ආසන්නතම වේලාව එවා, එය නිශ්චිත නොවන බව ඔබේ ප්‍රශ්න සමඟ සඳහන් කරන්න. සාමාන්‍ය කියවීමක් තවමත් කළ හැකි නමුත්, සමහර කරුණු නිවැරදි වේලාව මත රඳා පවතී. විනාඩි 90 උපදේශනයට උපන් වේලාව නිවැරදි කිරීම ද ඇතුළත් වේ."
+      }
+    },
+    {
+      "en": {
+        "q": "Are sessions online or in person?",
+        "a": "Either. Sessions take place on Zoom or in person, in English or Sinhala. Choose the format you prefer in the request form."
+      },
+      "si": {
+        "q": "උපදේශන මාර්ගගතව ද, හමුවී ද?",
+        "a": "දෙආකාරයෙන්ම හැකියි. උපදේශන Zoom හරහා හෝ හමුවී, ඉංග්‍රීසියෙන් හෝ සිංහලෙන් පැවැත්වේ. ඔබ කැමති ආකාරය ඉල්ලීම් පෝරමයේ තෝරන්න."
+      }
+    },
+    {
+      "en": {
+        "q": "How does booking work?",
+        "a": "Choose a session, fill in your birth details and questions, and review the summary. When you are ready, the request opens in WhatsApp with everything filled in. Nothing is sent until you send that message yourself."
+      },
+      "si": {
+        "q": "වෙන්කර ගැනීම සිදු වන්නේ කෙසේද?",
+        "a": "උපදේශනයක් තෝරා, ඔබේ උපන් විස්තර සහ ප්‍රශ්න ඇතුළත් කර, සාරාංශය පරීක්ෂා කරන්න. ඔබ සූදානම් වූ විට, සියලු විස්තර සහිතව ඉල්ලීම WhatsApp හි විවෘත වේ. ඔබම එම පණිවිඩය යවන තුරු කිසිවක් යැවෙන්නේ නැත."
+      }
+    },
+    {
+      "en": {
+        "q": "How do I pay?",
+        "a": "By bank transfer, in Sri Lankan rupees. The bank details appear on the summary before you open WhatsApp. After paying, send a photo of the bank slip in the WhatsApp chat."
+      },
+      "si": {
+        "q": "ගෙවීම් කරන්නේ කෙසේද?",
+        "a": "ශ්‍රී ලංකා රුපියල්වලින්, බැංකු මාරුවක් මගින්. WhatsApp විවෘත කිරීමට පෙර සාරාංශයේ බැංකු විස්තර පෙන්වයි. ගෙවීමෙන් පසු බැංකු රිසිට්පතේ ඡායාරූපයක් WhatsApp චැට් එකේ එවන්න."
+      }
+    },
+    {
+      "en": {
+        "q": "Can I share a horoscope I already have?",
+        "a": "Yes. Send clear photos of it in the WhatsApp chat after you send your request."
+      },
+      "si": {
+        "q": "මා සතුව දැනටමත් ඇති කේන්දරයක් එවිය හැකිද?",
+        "a": "ඔව්. ඔබේ ඉල්ලීම යැවූ පසු, එහි පැහැදිලි ඡායාරූප WhatsApp චැට් එකේ එවන්න."
+      }
+    },
+    {
+      "en": {
+        "q": "Can I book a reading for two people?",
+        "a": "Yes. Fill in the form with your own details, then send the second person’s birth details in the WhatsApp chat. For marriage matching, porondam fits within a 30-minute session."
+      },
+      "si": {
+        "q": "දෙදෙනෙකු සඳහා කියවීමක් වෙන්කර ගත හැකිද?",
+        "a": "ඔව්. ඔබේ විස්තර පෝරමයේ ඇතුළත් කර, දෙවන පුද්ගලයාගේ උපන් විස්තර WhatsApp චැට් එකේ එවන්න. විවාහ ගැළපීම සඳහා පොරොන්දම් බැලීම විනාඩි 30 උපදේශනයකට ඇතුළත් වේ."
+      }
+    },
+    {
+      "en": {
+        "q": "Is my information kept private?",
+        "a": "This website does not store the details you enter. They go only into the WhatsApp message you choose to send, and are used to prepare your reading."
+      },
+      "si": {
+        "q": "මගේ තොරතුරු පෞද්ගලිකව තබා ගන්නේද?",
+        "a": "ඔබ ඇතුළත් කරන විස්තර මෙම වෙබ් අඩවිය ගබඩා නොකරයි. ඒවා යන්නේ ඔබ යැවීමට තෝරාගන්නා WhatsApp පණිවිඩයට පමණක් වන අතර, ඔබේ කියවීම සූදානම් කිරීමට පමණක් භාවිත වේ."
+      }
+    },
+    {
+      "en": {
+        "q": "Will a reading tell me exactly what will happen?",
+        "a": "Jyotiṣa describes tendencies and timing rather than fixed outcomes. I explain the chart factors behind what I see, so you can understand the reasoning and make your own decisions."
+      },
+      "si": {
+        "q": "කියවීමකින් සිදු වන්නේ කුමක්දැයි නිශ්චිතවම දැනගත හැකිද?",
+        "a": "ජ්‍යෝතිෂය විස්තර කරන්නේ ස්ථිර ප්‍රතිඵල නොව, නැඹුරුතා සහ කාලයයි. ඔබට හේතු තේරුම් ගෙන ඔබේම තීරණ ගත හැකි වන පරිදි, මා දකින දේ පිටුපස ඇති කේන්දර කරුණු මම පැහැදිලි කරමි."
+      }
+    }
+  ]
+}

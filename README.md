@@ -48,13 +48,16 @@ The application uses native JavaScript modules with explicit imports. Prices, pa
 | Package prices, referral price, feature lists and both languages | `docs/content/packages.json` |
 | WhatsApp number and final-stage bank details | `docs/content/details.json` |
 | Client reviews shown before the sessions, in both languages | `docs/content/reviews.json` |
+| FAQ questions and answers, in both languages | `docs/content/faq.json` |
 | About page in English / Sinhala | `docs/content/about.en.md` / `about.si.md` |
-| Article posts in English / Sinhala | `docs/content/articles/<slug>.en.md` / `<slug>.si.md` |
-| Article titles, summaries, dates and order | `docs/content/articles/index.json` |
+| Blog posts in English / Sinhala | `docs/content/articles/<slug>.en.md` / `<slug>.si.md` |
+| Blog post titles, summaries, dates and order | `docs/content/articles/index.json` |
 
 Click the file inside **`docs/`** in GitHub, choose **Edit**, then **Commit changes** to `main`. Wait for the **pages build and deployment** action to finish successfully, then refresh the site. Content requests bypass browser caching. Local live updates do not publish changes: GitHub Pages still requires a deployment and page refresh. HTML supplies an initial readable shell; unavailable or invalid content shows a retry message and prevents booking with stale prices or payment details. Both translation files must contain the same keys; package prices must be positive numbers, with the referral price no higher than the regular price.
 
 Each review in `reviews.json` needs `name` and `text` in English and Sinhala; `place` and `session` (`"30"`, `"60"` or `"90"`) are optional. Entries marked `"sample": true` show only on the local preview, so delete them once real reviews are added; with no real reviews the section stays hidden on the live site. Only publish reviews clients have agreed to share.
+
+Each FAQ entry in `faq.json` has a question (`q`) and answer (`a`) in both `en` and `si`; the page shows them in file order.
 
 When adding an article, create two Markdown files named `<slug>.en.md` and `<slug>.si.md`, then add one object with the same `slug` to `index.json`. Slugs use lowercase letters, numbers and hyphens. The list uses `index.json`, so a post without a matching entry does not appear. Markdown supports headings, paragraphs, lists, quotes, links, bold, italics and inline code. `docs/.nojekyll` keeps the Markdown files available as source text.
 

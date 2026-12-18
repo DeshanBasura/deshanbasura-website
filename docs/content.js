@@ -54,6 +54,14 @@ export function validateReviews(value) {
   return value.reviews;
 }
 
+export function validateFaq(value) {
+  if (!Array.isArray(value?.questions) || !value.questions.length || value.questions.some(item =>
+      ['en', 'si'].some(lang => !filled(item?.[lang]?.q) || !filled(item?.[lang]?.a)))) {
+    throw new Error('Check the questions in content/faq.json.');
+  }
+  return value.questions;
+}
+
 export async function loadContent(booking) {
   const paths = ['content/site.en.json', 'content/site.si.json'];
   if (booking) paths.push('content/packages.json', 'content/details.json');

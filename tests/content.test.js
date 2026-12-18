@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { content, loadContent, validatePackages, validateDetails } from '../docs/content.js';
+import { content, loadContent, validatePackages, validateDetails, validateReviews, validateFaq } from '../docs/content.js';
 
 const json = async file => JSON.parse(await readFile(new URL(`../docs/content/${file}`, import.meta.url), 'utf8'));
 
@@ -40,4 +40,15 @@ test('loading is fresh and atomic; malformed updates retain the last valid state
   assert.equal(content.packages[90].referralPrice, 4000);
   delete files['site.si.json'].heroFirst;
   await assert.rejects(loadContent(true), /Missing translation/);
+});
+
+test('validates bilingual FAQ entries and reviews', async () => {
+  const faq = await json('faq.json');
+  assert.ok(validateFaq(faq).length > 0);
+  assert.throws(() => validateFaq({ questions: [] }));
+  assert.throws(() => validateFaq({ questions: [{ ...faq.questions[0], si: { q: 'ප්‍රශ්නය', a: '' } }] }));
+  const reviews = await json('reviews.json');
+  validateReviews(reviews);
+  assert.throws(() => validateReviews({ reviews: [{ ...reviews.reviews[0], session: '45' }] }));
+  assert.throws(() => validateReviews({ reviews: [{ ...reviews.reviews[0], text: { en: 'Only English' } }] }));
 });

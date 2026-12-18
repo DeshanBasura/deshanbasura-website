@@ -43,7 +43,7 @@ async function refresh() {
     } else {
       // Editorial copy and Markdown are independent; start both requests together.
       const copyRequest = loadContent(false);
-      page ||= await import('./editorial.js?v=20261217b');
+      page ||= await import('./editorial.js?v=20261219e');
       await Promise.all([copyRequest, page.refreshContent()]);
     }
     setLanguage(currentLanguage);
