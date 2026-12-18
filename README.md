@@ -31,7 +31,9 @@ GitHub Actions runs both commands on pushes to `main` and on pull requests. Chec
 | `docs/language.js` | Language preference and translation rendering |
 | `docs/script.js` | Package cards, referral verification, booking review and WhatsApp handoff |
 | `docs/editorial.js` | About page, article index and safe Markdown rendering |
-| `docs/styles.css` / `index.css` / `theme.css` / `editorial.css` | Base styles, home-page foundations, visual theme and editorial styles, in that order |
+| `docs/styles.css` | Design tokens (colours, fonts, spacing) and shared header, buttons and footer |
+| `docs/index.css` / `editorial.css` | Home page sections and booking steps / About, article list and article pages |
+| `docs/theme.css` | Sinhala script sizing and line heights; loaded last on every page |
 | `docs/peacock-feather-emblem.webp` | Small transparent header image; the original PNG remains for favicons |
 | `scripts/dev.mjs` | Local server and live updates; never deployed with `docs/` |
 
