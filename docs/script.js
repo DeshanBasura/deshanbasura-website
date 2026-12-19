@@ -31,6 +31,8 @@ const money = amount => `LKR ${Number(amount).toLocaleString('en-US')}`;
 const sessionPrices = {};
 const sessionRadios = document.querySelectorAll('input[name="package"]');
 const selectedSession = document.getElementById('selected-session');
+const packageSummary = document.getElementById('package-summary');
+const packagesSection = document.getElementById('packages');
 const form = document.getElementById('booking-form');
 const review = document.getElementById('booking-review');
 const referralBanner = document.getElementById('referral-banner');
@@ -76,6 +78,8 @@ function updateSelectedSession() {
   renderPackages();
   const chosen = chosenSession();
   selectedSession.textContent = chosen ? sessionText(chosen) : content.copy[currentLanguage].selectPackage;
+  packageSummary.textContent = chosen ? sessionText(chosen) : content.copy[currentLanguage].selectPackage;
+  packagesSection.classList.toggle('has-choice', Boolean(chosen));
   sessionRadios.forEach(radio => {
     radio.closest('.package-card').querySelector('.package-select').textContent = radio.checked
       ? content.copy[currentLanguage].selectedPackage : content.copy[currentLanguage].chooseSession;
