@@ -39,7 +39,7 @@ button:disabled{opacity:.6;cursor:wait}
 .identity-mark{flex:none;width:40px;height:40px;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .identity:hover .identity-mark{transform:rotate(-12deg) scale(1.08)}
 .identity-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
-.identity-copy>span{color:#f6e6c6;font:600 22px/1 var(--serif);letter-spacing:.01em;white-space:nowrap}
+.identity-copy>span{color:#f6e6c6;font:600 22px/1 var(--serif);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
 .identity small{color:#cfb07c;font:500 12px/1.3 var(--sans);letter-spacing:.02em;white-space:nowrap}
 .header-actions{display:flex;align-items:center;gap:28px;min-width:0}
 .site-nav{display:flex;align-items:center;gap:24px;white-space:nowrap}

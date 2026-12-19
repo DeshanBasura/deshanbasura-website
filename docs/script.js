@@ -1,5 +1,6 @@
 import { content } from './content.js';
 import { currentLanguage } from './language.js';
+import { currencyForTimeZone, formatPrice } from './currency.js';
 
 // Only SHA-256 digests are public. Share the links privately with referrers.
 const issuedReferralHashes = new Set([
@@ -27,7 +28,8 @@ async function verifyReferral() {
   updateSelectedSession();
 }
 
-const money = amount => `LKR ${Number(amount).toLocaleString('en-US')}`;
+const currencyCode = currencyForTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+const money = amount => formatPrice(amount, currencyCode);
 const sessionPrices = {};
 const sessionRadios = document.querySelectorAll('input[name="package"]');
 const selectedSession = document.getElementById('selected-session');
@@ -40,6 +42,7 @@ const ninetyCard = document.querySelector('input[name="package"][value="90"]').c
 
 referralBanner.hidden = true;
 ninetyCard.querySelector('.referral-price').hidden = true;
+
 
 function renderPackages() {
   for (const radio of sessionRadios) {

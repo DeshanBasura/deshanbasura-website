@@ -36,7 +36,7 @@ async function refresh() {
   try {
     if (booking) {
       await loadContent(true);
-      page ||= await import('./script.js');
+      page ||= await import('./script.js?v=20261219j');
       await page.refreshContent();
       // Reviews are optional; a problem with them must not block booking.
       import('./reviews.js').then(reviews => reviews.refreshReviews()).catch(error => console.error(error));
