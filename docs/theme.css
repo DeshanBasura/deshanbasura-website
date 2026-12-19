@@ -3,49 +3,48 @@
    letter-spacing breaks the shaping of conjuncts, so it is removed throughout. */
 .is-sinhala *{letter-spacing:0!important}
 .is-sinhala{line-height:1.8}
-.is-sinhala .identity-copy>span{font-size:19px;line-height:1.25}
-.is-sinhala .identity small{font-size:11px;line-height:1.4}
-.is-sinhala .site-nav a{font-size:13.5px}
-.is-sinhala .masthead-side,.is-sinhala .intro-top,.is-sinhala .section-kicker,.is-sinhala .payment-kicker{font-size:12.5px;line-height:1.6}
+.is-sinhala .identity-copy>span{font-size:18px;line-height:1.3}
+.is-sinhala .identity small{font-size:11.5px;line-height:1.4}
+.is-sinhala .site-nav a{font-size:14px}
+.is-sinhala .eyebrow,.is-sinhala .editorial-kicker{font-size:13.5px}
 
-.is-sinhala .hero h1{font-size:clamp(30px,3vw,42px);line-height:1.45}
-.is-sinhala .hero h1 em{font-style:normal;margin-top:2px}
-.is-sinhala .intro-caption{font-size:16px;line-height:1.85}
-.is-sinhala .hero-proof{line-height:1.8}
-.is-sinhala .approach h2{font-size:clamp(26px,2.6vw,34px);line-height:1.5}
-.is-sinhala .approach-head>p{line-height:1.9}
-.is-sinhala .topic h3{font-size:18px;line-height:1.5}
-.is-sinhala .topic p{line-height:1.85}
-.is-sinhala .section-heading h2{font-size:clamp(28px,2.8vw,38px);line-height:1.45}
-.is-sinhala .package-duration{font-size:13px;text-transform:none}
-.is-sinhala .package-description{font-size:18px;line-height:1.55}
-.is-sinhala .package-features{line-height:1.75}
-.is-sinhala .package-select{line-height:1.6}
-.is-sinhala .referral-banner strong{font-size:17px;line-height:1.6}
-.is-sinhala form label,.is-sinhala .selected-session{font-size:12.5px;line-height:1.6;text-transform:none}
-.is-sinhala .label-text{min-height:26px}
-.is-sinhala .privacy-note,.is-sinhala .booking-next p,.is-sinhala .attachments-card ol,.is-sinhala .attachments-card p{line-height:1.8}
-.is-sinhala .review-heading h3{font-size:clamp(26px,2.8vw,34px);line-height:1.5}
-.is-sinhala .review-summary h4,.is-sinhala .payment-card h4{font-size:21px;line-height:1.5}
-.is-sinhala .attachments-card h4{font-size:17px;line-height:1.55}
-.is-sinhala .review-summary dt{text-transform:none;font-size:12px}
+.is-sinhala .hero h1{font-size:clamp(28px,2.9vw,40px);line-height:1.5}
+.is-sinhala .hero h1 em{font-style:normal}
+.is-sinhala .rasi-art figcaption{font-style:normal;font-size:14px;line-height:1.75}
+.is-sinhala .intro-caption{font-size:16.5px;line-height:1.9}
+.is-sinhala .approach h2,.is-sinhala .section-heading h2,.is-sinhala .reviews h2{font-size:clamp(24px,2.4vw,32px);line-height:1.5}
+.is-sinhala .review-slide blockquote p{font-style:normal;font-size:clamp(18px,1.9vw,22px);line-height:1.85}
+.is-sinhala .approach-head p,.is-sinhala .section-heading p{line-height:1.9}
+.is-sinhala .topic-list h3{font-size:17px;line-height:1.6}
+.is-sinhala .topic-list p{line-height:1.85}
+.is-sinhala .package-description{font-size:19px;line-height:1.55}
+.is-sinhala .package-features{line-height:1.8}
+.is-sinhala form label,.is-sinhala .selected-session{line-height:1.6}
+.is-sinhala .booking-next,.is-sinhala .privacy-note,.is-sinhala .attachments-card ol{line-height:1.85}
+.is-sinhala .review-summary h3,.is-sinhala .payment-card h3,.is-sinhala .attachments-card h3{font-size:18px;line-height:1.55}
 .is-sinhala .payment-card .account-number,.is-sinhala .package-price{font-family:"DM Sans",Arial,sans-serif}
 .is-sinhala .chart-sign{font-size:13px}
 .is-sinhala .chart-title{font-size:10px}
-.is-sinhala .editorial-inner h1{font-size:clamp(30px,3.4vw,44px);line-height:1.45}
+.is-sinhala .editorial-inner h1{font-size:clamp(28px,3.2vw,40px);line-height:1.5}
 .is-sinhala .editorial-lead{line-height:1.85}
 .is-sinhala .prose{line-height:1.95}
-.is-sinhala .prose h2{font-size:24px;line-height:1.55}
-.is-sinhala .prose h3{font-size:19px;line-height:1.55}
-.is-sinhala .prose>p:first-of-type::first-letter{float:none;margin:0;font:inherit;color:inherit}
-.is-sinhala .article-card h2{font-size:clamp(22px,2.2vw,28px);line-height:1.5}
+.is-sinhala .prose h2{font-size:23px;line-height:1.55}
+.is-sinhala .prose h3{font-size:18.5px;line-height:1.55}
+.is-sinhala .prose blockquote{font-style:normal;font-size:18px;line-height:1.75}
+.is-sinhala[data-page="article"] .prose>p:first-of-type::first-letter{float:none;margin:0;font:inherit;color:inherit}
+.is-sinhala .article-card h2{font-size:clamp(20px,2vw,25px);line-height:1.55}
+.is-sinhala .about-portrait figcaption strong{font-size:17px;line-height:1.5}
+.is-sinhala .about-portrait figcaption span{letter-spacing:0;line-height:1.6}
+.is-sinhala .faq-question{font-size:clamp(17px,1.7vw,20px);line-height:1.6}
+.is-sinhala .faq-answer p,.is-sinhala .faq-more p{line-height:1.95}
 
 @media(max-width:760px){
   .is-sinhala .identity-copy>span{font-size:16px}
-  .is-sinhala .identity small{font-size:9.5px;white-space:normal}
+  .is-sinhala .identity small{font-size:10.5px;white-space:normal}
 }
 @media(max-width:600px){
-  .is-sinhala .hero h1{font-size:clamp(26px,7.4vw,34px)}
-  .is-sinhala .approach h2,.is-sinhala .section-heading h2{font-size:clamp(24px,6.6vw,30px)}
-  .is-sinhala .editorial-inner h1{font-size:clamp(26px,7.4vw,32px)}
+  .is-sinhala .hero h1{font-size:clamp(25px,7vw,32px)}
+  .is-sinhala .approach h2,.is-sinhala .section-heading h2,.is-sinhala .reviews h2{font-size:clamp(22px,6.2vw,28px)}
+  .is-sinhala .review-slide blockquote p{font-size:17.5px}
+  .is-sinhala .editorial-inner h1{font-size:clamp(25px,7vw,30px)}
 }

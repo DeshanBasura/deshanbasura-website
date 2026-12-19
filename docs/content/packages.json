@@ -2,44 +2,42 @@
   "30": {
     "price": 2800,
     "en": {
-      "intro": "Short consultation",
+      "intro": "For one clear question",
       "features": [
-        "One specific concern",
-        "Chart matching",
-        "Nāmakaraṇa: letters for baby names",
-        "Thathkāla: Praśna chart analysis"
+        "One question or concern",
+        "Porondam: chart matching",
+        "Nāmakaraṇa: letters for a baby’s name",
+        "Tatkāla: a Praśna chart for the moment you ask"
       ]
     },
     "si": {
-      "intro": "කෙටි ජ්‍යෝතිෂ උපදේශනය",
+      "intro": "එක් පැහැදිලි ප්‍රශ්නයකට",
       "features": [
-        "නිශ්චිත ගැටලුවක් හෝ ප්‍රශ්නයක්",
-        "කේන්දර ගැළපීම",
-        "නාමකරණය: බිළිඳාගේ නමට සුදුසු අක්ෂර",
-        "තත්කාල: ප්‍රශ්න කේන්දර අධ්‍යනය"
+        "එක් ප්‍රශ්නයක් හෝ ගැටලුවක්",
+        "පොරොන්දම්: කේන්දර ගැළපීම",
+        "නාමකරණය: බිළිඳාගේ නමට සුදුසු අකුරු",
+        "තත්කාල: ඔබ විමසන මොහොතට ප්‍රශ්න කේන්දරය"
       ]
     }
   },
   "60": {
     "price": 3500,
     "en": {
-      "intro": "General consultation",
+      "intro": "For several questions",
       "features": [
-        "Several important questions",
-        "Marriage, relationships and family matters",
-        "Current and upcoming planetary periods (Daśās)",
-        "Discussion of specific life areas",
-        "Transit analysis"
+        "Marriage, relationships and family",
+        "Your current and coming daśās",
+        "Transits now in effect",
+        "Time for the areas of life that matter to you"
       ]
     },
     "si": {
-      "intro": "සාමාන්‍ය ජ්‍යෝතිෂ උපදේශනය",
+      "intro": "ප්‍රශ්න කිහිපයකට",
       "features": [
-        "වැදගත් ප්‍රශ්න කිහිපයක්",
         "විවාහය, සබඳතා සහ පවුල් කාරණා",
-        "දැනට ක්‍රියාත්මක සහ ඉදිරියට එන දශාවන්",
-        "ජීවිතයේ ඔබට වැදගත් අංශ ගැන සාකච්ඡාව",
-        "ගෝචර විශ්ලේෂණය"
+        "දැනට ගෙවෙන සහ ඉදිරියට එන දශා",
+        "දැනට බලපාන ගෝචර",
+        "ඔබට වැදගත් ජීවිත අංශ ගැන සාකච්ඡාව"
       ]
     }
   },
@@ -47,28 +45,25 @@
     "price": 5800,
     "referralPrice": 4500,
     "en": {
-      "intro": "Comprehensive Consultation",
+      "intro": "A full reading of your chart",
       "features": [
-        "A detailed exploration of your horoscope",
         "Birth time rectification",
-        "In-depth karmic analysis and resolutions",
+        "Karma in the chart, and what can be done",
         "Spiritual inclinations and Devatās",
-        "Wealth potential, sources of income and remedies",
-        "Important turning points and future opportunities",
-
-        "Major life events and long-term prospects"
+        "Wealth, sources of income and remedies",
+        "Turning points and coming opportunities",
+        "Major life events and long-term direction"
       ]
     },
     "si": {
-      "intro": "සවිස්තරාත්මක ජ්‍යෝතිෂ උපදේශනය",
+      "intro": "ඔබේ කේන්දරයේ සම්පූර්ණ කියවීමක්",
       "features": [
-        "සවිස්තරාත්මක කේන්දර විශ්ලේෂණය",
         "උපන් වේලාව නිවැරදි කිරීම",
-        "කර්ම විශ්ලේෂණය සහ විසඳුම්",
-        "ආර්ථික දියුණුව, ආදායම් මාර්ග සහ පිළියම්",
+        "කේන්දරයේ කර්ම සහ ඊට පිළියම්",
         "ආධ්‍යාත්මික නැඹුරුව සහ දේවතා",
-        "වැදගත් හැරවුම් ලක්ෂ්‍ය සහ ඉදිරි අවස්ථා",
-        "ප්‍රධාන ජීවිත සිදුවීම් සහ දිගුකාලීන ප්‍රවණතා"
+        "ධනය, ආදායම් මාර්ග සහ පිළියම්",
+        "හැරවුම් ලක්ෂ්‍ය සහ ඉදිරි අවස්ථා",
+        "ප්‍රධාන ජීවිත සිදුවීම් සහ දිගුකාලීන දිශාව"
       ]
     }
   }
